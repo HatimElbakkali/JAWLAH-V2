@@ -1,10 +1,10 @@
-
+import Home from "./pages/Home"
 function App() {
 
   return (
     <>
-      <h1 className="text-amber-200">JAWLAH</h1>
-      <p>gg</p>
+      <Home/>
+      <></>
     </>
   )
 }

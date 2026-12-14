@@ -1,1 +1,48 @@
-@import "tailwindcss"
+@import "tailwindcss";
+@import "@fontsource/amiri-quran";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+body {
+  background-color: #b2ae8a;
+}
+
+@font-face {
+  font-family: "Andalus";
+  src: url("./assets/fonts/Andalus.woff2") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-amiri: "Amiri Quran", serif;
+  --font-text: "Inter", sans-serif;
+  --font-andalus: "Andalus", serif;
+  --color-glass-light: rgba(255, 255, 255, 0.1);
+  --color-glass-transparent: rgba(255, 255, 255, 0);
+  --color-glass-border: rgba(255, 255, 255, 0.18);
+  --color-shadow-light: rgba(0, 0, 0, 0.2);
+}
+
+@layer components{
+  .bar{
+    @apply block w-7.5 h-[3.5px] mx-auto bg-white rounded-[5px] transition-transform duration-300 ease-in-out lg:hidden
+  }
+}
+
+@utility glass {
+  background: linear-gradient(
+    135deg,
+    var(--color-glass-light),
+    var(--color-glass-transparent)
+  );
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 4px var(--color-shadow-light);
+}
+
+.hover:hover{
+  color: #9e8a45;
+}

@@ -100,7 +100,7 @@ export default function Home() {
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.97, y: 0 }}
           >
-            Discover <span className="font-eb-garamond">JAWLAH.</span>
+            Discover <span className="font-eb-garamond">JAWLAHh.</span>
           </motion.a>
         </div>
       </main>

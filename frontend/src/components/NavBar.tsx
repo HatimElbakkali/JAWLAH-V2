@@ -74,15 +74,15 @@ export default function NavBar() {
       </motion.div>
 
       <nav aria-label="Main navigation">
-        <motion.button
+        <button
           aria-label="Toggle navigation menu"
           type="button"
-          whileTap={{ scale: 0.9 }}
-          className="relative z-1001 glass flex h-14 w-14 flex-col items-center justify-center ml-auto gap-1.5 rounded-full lg:hidden"
+          className="relative z-1001 glass flex h-14 w-14 items-center justify-center ml-auto rounded-full lg:hidden touch-manipulation [-webkit-tap-highlight-color:transparent] active:scale-90 transition-transform"
           onClick={() => setOpenNavToggle((prev) => !prev)}
         >
           <motion.div
             className="bar absolute"
+            initial={false}
             animate={
               openNavToggle ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }
             }
@@ -90,12 +90,13 @@ export default function NavBar() {
           />
           <motion.div
             className="bar absolute"
+            initial={false}
             animate={
               openNavToggle ? { rotate: -45, y: 0 } : { rotate: 0, y: 4 }
             }
             transition={{ duration: 0.3 }}
           />
-        </motion.button>
+        </button>
 
         <AnimatePresence>
           {openNavToggle && (

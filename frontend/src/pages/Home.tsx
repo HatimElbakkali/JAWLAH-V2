@@ -24,7 +24,7 @@ export default function Home() {
     <>
       <NavBar />
 
-      <main className="relative h-screen overflow-hidden">
+      <main className="relative h-svh overflow-hidden">
         {/* Scene: bg + text + mountain kay-dirou zoom-out m3a ba3d */}
         <motion.div
           className="absolute inset-0 origin-bottom"
@@ -33,7 +33,7 @@ export default function Home() {
           transition={{ duration: 2, ease }}
         >
           <img
-            className="w-full h-screen object-cover"
+            className="w-full h-full object-cover"
             src={groupPeopleCamelsDesert}
             alt=""
           />

@@ -45,7 +45,7 @@ export default function Home() {
           <div className="absolute inset-x-0 bottom-[55svh] flex justify-center px-4 lg:bottom-[50svh] lg:px-8">
             <motion.h1
               className="hero-title"
-              initial={{ y: "120%", backgroundPosition: "100% 0%" }}
+              initial={{ y: "160%", backgroundPosition: "100% 0%" }}
               animate={
                 ready
                   ? { y: "0%", backgroundPosition: ["100% 0%", "0% 0%"] }

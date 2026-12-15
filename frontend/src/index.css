@@ -1,31 +1,5 @@
 @import "tailwindcss";
 
-
-/* body {
-  background-color: #b2ae8a;
-} */
-
-:root {
-  --color-white: #fff;
-  --color-gold: #9e8a45;
-  --color-brown: #231709;
-
-  --glass-background: rgba(255, 255, 255, 0.08);
-  --glass-border-light: rgba(255, 255, 255, 0.18);
-  --glass-border-icon: rgba(16, 8, 8, 0.326);
-
-  --shadow-light: rgba(0, 0, 0, 0.2);
-  --shadow-strong: rgba(0, 0, 0, 0.493);
-
-  --font-text: "DM Sans", sans-serif;
-  /* --font-title: "Andalus", serif; */
-  --font-navbar: "Amiri Quran", serif;
-
-  --animation-duration: 1.25s;
-  --transition-duration: 0.5s;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 @font-face {
   font-family: "Andalus";
   src: url("./assets/fonts/Andalus.woff2") format("truetype");
@@ -34,76 +8,45 @@
 }
 
 @theme {
-  --font-amiri: "Amiri Quran", serif;
-  /* --font-logo: "Eagle Lake", cursive; */
-  --font-title: "EB Garamond", serif;
-  --font-text: "Inter", sans-serif;
+  /* Typography */
+  --font-amiri-quran: "Amiri Quran", serif;
+  --font-eb-garamond: "EB Garamond", serif;
+  --font-inter: "Inter", sans-serif;
   --font-andalus: "Andalus", serif;
-  --color-glass-light: rgba(255, 255, 255, 0.1);
-  --color-glass-transparent: rgba(255, 255, 255, 0);
+
+  /* Glass Effect */
+  --color-glass-bg: rgba(255, 255, 255, 0.1);
+  --color-glass-bg-transparent: rgba(255, 255, 255, 0);
   --color-glass-border: rgba(255, 255, 255, 0.18);
-  --color-shadow-light: rgba(0, 0, 0, 0.2);
-  --color-gold: #9e8a45;
-  
+
+  /* Shadows */
+  --color-shadow: rgba(0, 0, 0, 0.4);
+
+  /* Brand Colors */
+  --color-brand-gold: #9e8a45;
+  --color-brand-brown: #231709;
 }
 
-@layer components{
-  .bar{
-    @apply block w-7.5 h-[3.5px] mx-auto bg-white rounded-[5px] transition-transform duration-300 ease-in-out lg:hidden
+@layer components {
+  .bar {
+    @apply block w-7.5 h-[3.5px] mx-auto bg-white rounded-[5px] transition-transform duration-300 ease-in-out lg:hidden;
   }
 
-  /* .hero-title{
-    @apply "text-nowrap text-[var(--color-gold)] font-[var(--font-title)] text-[clamp(4.5rem,13vw,22rem)] mix-blend-color-burn bg-[linear-gradient(110deg,var(--color-gold)_0%,var(--color-gold)_40%,#ffdd8b_50%,var(--color-gold)_60%,var(--color-gold)_100%)] bg-[length:250%_100%] bg-clip-text"
-  } */
+  .hero-title {
+    @apply font-eb-garamond font-bold text-nowrap leading-none translate-y-[35%] text-7xl lg:text-[196px] text-transparent mix-blend-color-burn bg-[linear-gradient(110deg,#9e8a45_0%,#9e8a45_40%,#ffdd8b_50%,#9e8a45_60%,#9e8a45_100%)] bg-size-[250%_100%] bg-clip-text animate-[shine_13s_linear_infinite];
+  }
 }
 
 @utility glass {
   background: linear-gradient(
     135deg,
-    var(--color-glass-light),
-    var(--color-glass-transparent)
+    var(--color-glass-bg),
+    var(--color-glass-bg-transparent)
   );
   border: 1px solid var(--color-glass-border);
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 4px var(--color-shadow-light);
-}
-
-.hover:hover{
-  color: #9e8a45;
-}
-
-/* .hero-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 72vh;
-  height: 72svh;
-  color: var(--color-gold);
-  font-family: var(--font-title);
-  font-size: clamp(4.5rem, 13vw, 22rem);
-  mix-blend-mode: color-burn;
-  background: linear-gradient(110deg,
-      var(--color-gold) 0%,
-      var(--color-gold) 40%,
-      #ffdd8b 50%,
-      var(--color-gold) 60%,
-      var(--color-gold) 100%);
-
-  background-size: 250% 100%;
-  background-position: -180% 0;
-
-  -webkit-background-clip: text;
-  background-clip: text;
-  /* -webkit-text-fill-color: transparent; */
-
-  /* animation:
-    shine 13s linear infinite,
-    fadeInUp4 var(--animation-duration) var(--ease-out) forwards;
-} */
-
-.social-icon {
-  width: clamp(32px, 2.4vw, 50px);
-  height: clamp(32px, 2.4vw, 50px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 4px var(--color-shadow);
 }
 
 @keyframes shine {

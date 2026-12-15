@@ -65,7 +65,7 @@ export default function NavBar() {
       >
         <NavLink to="/">
           <img
-            className="size-12 lg:size-20 object-contain"
+            className="size-12 lg:size-22 object-contain"
             fetchPriority="high"
             src={LogoJawlah}
             alt="Jawlah"
@@ -84,7 +84,9 @@ export default function NavBar() {
         >
           <motion.div
             className="bar absolute"
-            animate={openNavToggle ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }}
+            animate={
+              openNavToggle ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }
+            }
             transition={{ duration: 0.3 }}
           />
           <motion.div
@@ -124,7 +126,7 @@ export default function NavBar() {
                       to={link.path}
                       end={link.path === "/"}
                       className={({ isActive }) =>
-                        `block whitespace-nowrap font-['Andalus'] text-[2rem] font-thin transition-colors duration-500 ${
+                        `block whitespace-nowrap font-andalus text-[2rem] font-thin transition-colors duration-500 ${
                           isActive ? "text-[#9e8a45]" : "text-white"
                         }`
                       }
@@ -182,7 +184,7 @@ export default function NavBar() {
                   to={link.path}
                   end={link.path === "/"}
                   className={({ isActive }) =>
-                    `inline-block font-amiri text-[23px] whitespace-nowrap pb-5 transition-colors duration-300 ${
+                    `inline-block font-amiri-quran text-[23px] whitespace-nowrap hover:text-[#9e8a45] pb-5 transition-colors duration-300 ${
                       isActive ? "text-[#9e8a45]" : "text-white"
                     }`
                   }

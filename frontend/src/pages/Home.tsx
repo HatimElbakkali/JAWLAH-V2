@@ -25,7 +25,6 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <NavBar />
-
       <main className="relative h-svh overflow-hidden">
         <motion.div
           className="absolute inset-0 origin-bottom"

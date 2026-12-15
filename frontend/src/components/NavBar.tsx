@@ -78,7 +78,6 @@ export default function NavBar() {
           aria-label="Toggle navigation menu"
           type="button"
           whileTap={{ scale: 0.9 }}
-          whileHover={{ scale: 1.05 }}
           className="relative z-1001 glass flex h-14 w-14 flex-col items-center justify-center ml-auto gap-1.5 rounded-full lg:hidden"
           onClick={() => setOpenNavToggle((prev) => !prev)}
         >

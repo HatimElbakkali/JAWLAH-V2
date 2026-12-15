@@ -29,7 +29,7 @@ export default function Home() {
           alt=""
         />
 
-        <div className="absolute bottom-0 left-0 flex justify-center w-full mb-20">
+        <div className="absolute bottom-0 left-0 flex justify-center w-full mb-16">
           <a
             href="/tour"
             className="glass inline-block border border-[var(--glass-border-light)] rounded-[clamp(12px,1vw,16px)] bg-[var(--glass-background)] px-[clamp(1rem,calc(0.2rem+0.5vw),2rem)] py-[clamp(0.25rem,calc(0.5rem+1vw),0.5rem)] text-[var(--color-white)] font-[var(--font-text)] font-normal text-[clamp(1rem,calc(0.5rem+0.65vw),1.5rem)] no-underline shadow-[0_0_15px_var(--shadow-strong)] [backdrop-filter:blur(7.5px)] animate-[fadeInUp5_var(--animation-duration)_var(--ease-out)_forwards]"
@@ -39,8 +39,8 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="social-footer">
-        <a href="/" className="glass-icon-btn" aria-label="Instagram">
+      <footer className="absolute bottom-2 z-10 ml-8 lg:flex hidden gap-[5px]">
+        <a href="/" className="glass rounded-lg size-[clamp(38px,2.8vw,58px)] flex justify-center items-center" aria-label="Instagram">
           <img
             className="social-icon"
             src={Instagram}
@@ -48,8 +48,8 @@ export default function Home() {
             loading="lazy"
           />
         </a>
-        
-        <a href="/" className="glass-icon-btn" aria-label="Facebook">
+
+        <a href="/" className="glass rounded-lg size-[clamp(38px,2.8vw,58px)] flex justify-center items-center" aria-label="Facebook">
           <img
             className="social-icon"
             src={Feacbook}
@@ -58,7 +58,7 @@ export default function Home() {
           />
         </a>
 
-        <a href="/" className="glass-icon-btn" aria-label="Youtube">
+        <a href="/" className="glass rounded-lg size-[clamp(38px,2.8vw,58px)] flex justify-center items-center" aria-label="Youtube">
           <img
             className="social-icon"
             src={youtube}
@@ -67,9 +67,9 @@ export default function Home() {
           />
         </a>
 
-        <a href="/" className="glass-icon-btn" aria-label="X (Twitter)">
+        <a href="/" className="glass rounded-lg size-[clamp(38px,2.8vw,58px)] flex justify-center items-center" aria-label="X (Twitter)">
           <img
-            className="social-icon small-icon"
+            className="size-[clamp(27px,2vw,45px)]"
             src={X}
             alt="X"
             loading="lazy"

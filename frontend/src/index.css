@@ -102,15 +102,6 @@
     fadeInUp4 var(--animation-duration) var(--ease-out) forwards;
 } */
 
-.social-footer {
-  display: flex;
-  gap: 5px;
-  margin-left: 2rem;
-  position: absolute;
-  bottom: 0.5rem;
-  z-index: 10;
-}
-
 .social-icon {
   width: clamp(32px, 2.4vw, 50px);
   height: clamp(32px, 2.4vw, 50px);

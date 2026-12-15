@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+html,
+body {
+  background: linear-gradient(#5b86c4, #d9b98a);
+}
+
 @font-face {
   font-family: "Andalus";
   src: url("./assets/fonts/Andalus.woff2") format("truetype");

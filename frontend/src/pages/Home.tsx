@@ -1,8 +1,9 @@
+import { useState } from "react";
+import { motion, type Variants, MotionConfig } from "framer-motion";
 import groupPeopleCamelsDesert from "../assets/images/group-people-camels-desert.webp";
 import Mountain from "../assets/images/Mountain.webp";
-import { motion, type Variants, MotionConfig } from "framer-motion";
 import NavBar from "../components/NavBar";
-import { socialLinks } from "../data/socialLinks.ts";
+import { socialLinks } from "../data/socialLinks";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -17,28 +18,39 @@ const socialItem: Variants = {
 };
 
 export default function Home() {
+  const [heroLoaded, setHeroLoaded] = useState(false);
+  const [mountainLoaded, setMountainLoaded] = useState(false);
+  const ready = heroLoaded && mountainLoaded;
+
   return (
     <MotionConfig reducedMotion="user">
       <NavBar />
+
       <main className="relative h-svh overflow-hidden">
         <motion.div
           className="absolute inset-0 origin-bottom"
-          initial={{ scale: 1.12 }}
-          animate={{ scale: 1 }}
+          initial={{ scale: 1.12, opacity: 0 }}
+          animate={ready ? { scale: 1, opacity: 1 } : {}}
           transition={{ duration: 2, ease }}
         >
           <img
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
             src={groupPeopleCamelsDesert}
             alt=""
             fetchPriority="high"
             decoding="async"
+            onLoad={() => setHeroLoaded(true)}
           />
-          <div className="absolute inset-x-0 bottom-[55svh] lg:bottom-[50svh] flex justify-center px-4 lg:px-8">
+
+          <div className="absolute inset-x-0 bottom-[55svh] flex justify-center px-4 lg:bottom-[50svh] lg:px-8">
             <motion.h1
               className="hero-title"
               initial={{ y: "120%", backgroundPosition: "100% 0%" }}
-              animate={{ y: "0%", backgroundPosition: ["100% 0%", "0% 0%"] }}
+              animate={
+                ready
+                  ? { y: "0%", backgroundPosition: ["100% 0%", "0% 0%"] }
+                  : {}
+              }
               transition={{
                 y: { duration: 1.4, delay: 0.6, ease },
                 backgroundPosition: {
@@ -50,7 +62,7 @@ export default function Home() {
                 },
               }}
             >
-              JAWLAH{""}
+              JAWLAH
               <span
                 className="font-amiri-quran text-brand-brown"
                 aria-hidden="true"
@@ -61,48 +73,48 @@ export default function Home() {
           </div>
 
           <motion.img
-            className="w-full absolute object-cover h-[55svh] bottom-0 object-top"
+            className="absolute bottom-0 h-[55svh] w-full object-cover object-top"
             src={Mountain}
             alt=""
-            fetchPriority="high"
             decoding="async"
+            onLoad={() => setMountainLoaded(true)}
             initial={{ y: 45 }}
-            animate={{ y: 0 }}
+            animate={ready ? { y: 0 } : {}}
             transition={{ duration: 1.25, ease }}
           />
         </motion.div>
 
-        <div className="absolute bottom-0 left-0 flex justify-center w-full mb-16">
+        <div className="absolute bottom-0 left-0 mb-16 flex w-full justify-center">
           <motion.a
             href="/tour"
-            className="glass font-inter text-white rounded-[clamp(12px,1vw,16px)] text-[17px] px-3 py-1.75"
+            className="glass font-inter rounded-[clamp(12px,1vw,16px)] px-3 py-1.75 text-[17px] text-white"
             initial={{ opacity: 0, y: 30 }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              transition: { duration: 0.8, delay: 1.2, ease },
-            }}
-            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+            animate={
+              ready
+                ? {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.8, delay: 1.2, ease },
+                  }
+                : {}
+            }
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.97, y: 0 }}
           >
-            Discover{" "}
-            <span className="font-eb-garamond">
-              JAWLAH<span className="">.</span>
-            </span>
+            Discover <span className="font-eb-garamond">JAWLAH.</span>
           </motion.a>
         </div>
       </main>
 
-      <motion.footer
-        className="absolute bottom-2 z-10 ml-8 lg:flex hidden gap-1.25"
+      <motion.aside
+        className="absolute bottom-2 z-10 ml-8 hidden gap-1.25 lg:flex"
         variants={socialsContainer}
         initial="hidden"
-        animate="show"
+        animate={ready ? "show" : "hidden"}
       >
         {socialLinks.map((social) => (
           <motion.a
-            className="glass rounded-lg size-[clamp(38px,2.8vw,58px)] flex justify-center items-center"
+            className="glass flex size-[clamp(38px,2.8vw,58px)] items-center justify-center rounded-lg"
             whileHover={{ scale: 1.1, y: -3 }}
             whileTap={{ scale: 0.9 }}
             key={social.id}
@@ -118,7 +130,7 @@ export default function Home() {
             />
           </motion.a>
         ))}
-      </motion.footer>
+      </motion.aside>
     </MotionConfig>
   );
 }

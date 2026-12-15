@@ -83,14 +83,14 @@ export default function NavBar() {
           onClick={() => setOpenNavToggle((prev) => !prev)}
         >
           <motion.div
-            className="bar"
-            animate={openNavToggle ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
+            className="bar absolute"
+            animate={openNavToggle ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }}
             transition={{ duration: 0.3 }}
           />
           <motion.div
-            className="bar"
+            className="bar absolute"
             animate={
-              openNavToggle ? { rotate: -45, y: -4 } : { rotate: 0, y: 0 }
+              openNavToggle ? { rotate: -45, y: 0 } : { rotate: 0, y: 4 }
             }
             transition={{ duration: 0.3 }}
           />

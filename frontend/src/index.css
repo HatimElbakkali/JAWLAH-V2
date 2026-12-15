@@ -1,9 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource/amiri-quran";
-/* @import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css"; */
+
 
 /* body {
   background-color: #b2ae8a;
@@ -22,7 +18,7 @@
   --shadow-strong: rgba(0, 0, 0, 0.493);
 
   --font-text: "DM Sans", sans-serif;
-  --font-title-aside: "Andalus", serif;
+  /* --font-title: "Andalus", serif; */
   --font-navbar: "Amiri Quran", serif;
 
   --animation-duration: 1.25s;
@@ -39,13 +35,16 @@
 
 @theme {
   --font-amiri: "Amiri Quran", serif;
+  /* --font-logo: "Eagle Lake", cursive; */
   --font-title: "EB Garamond", serif;
-  /* --font-text: "Inter", sans-serif; */
+  --font-text: "Inter", sans-serif;
   --font-andalus: "Andalus", serif;
   --color-glass-light: rgba(255, 255, 255, 0.1);
   --color-glass-transparent: rgba(255, 255, 255, 0);
   --color-glass-border: rgba(255, 255, 255, 0.18);
   --color-shadow-light: rgba(0, 0, 0, 0.2);
+  --color-gold: #9e8a45;
+  
 }
 
 @layer components{
@@ -105,4 +104,14 @@
 .social-icon {
   width: clamp(32px, 2.4vw, 50px);
   height: clamp(32px, 2.4vw, 50px);
+}
+
+@keyframes shine {
+  0% {
+    background-position: -180% 0;
+  }
+
+  100% {
+    background-position: 180% 0;
+  }
 }

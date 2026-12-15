@@ -6,7 +6,7 @@ import { NavLink } from "react-router-dom";
 export default function NavBar() {
   const [openNavToggle, setOpenNavToggle] = useState<boolean>(false);
   return (
-    <header className="grid lg:grid-cols-3 lg:mx-8 mx-4 mt-8 lg:mt-0 grid-cols-2 h-19 items-start">
+    <header className="absolute top-0 left-0 z-10  inset-x-0 grid lg:grid-cols-3 lg:mx-8 mx-4 mt-8 lg:mt-0 grid-cols-2 h-19 items-start">
       <div className="glass flex h-14 w-14 items-center justify-center rounded-full lg:h-19 lg:w-28 lg:rounded-t-none lg:rounded-b-4xl">
         <NavLink to="/">
           <img
@@ -37,7 +37,7 @@ export default function NavBar() {
               aria-hidden="true"
             />
 
-            <div className="glass fixed top-0 right-0 z-999 flex h-dvh w-[230px] flex-col items-start rounded-none border-none px-6 pt-32 pb-20 shadow-[0_0_8px_rgba(0,0,0,0.493)]">
+            <div className="glass fixed top-0 right-0 z-999 flex h-dvh w-57.5 flex-col items-start rounded-none border-none px-6 pt-32 pb-20 shadow-[0_0_8px_rgba(0,0,0,0.493)]">
               {NavLinks.map((link) => (
                 <NavLink
                   key={link.id}

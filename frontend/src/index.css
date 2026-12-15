@@ -1,12 +1,33 @@
 @import "tailwindcss";
 @import "@fontsource/amiri-quran";
-@import "@fontsource/inter/400.css";
+/* @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/700.css"; */
 
-body {
+/* body {
   background-color: #b2ae8a;
+} */
+
+:root {
+  --color-white: #fff;
+  --color-gold: #9e8a45;
+  --color-brown: #231709;
+
+  --glass-background: rgba(255, 255, 255, 0.08);
+  --glass-border-light: rgba(255, 255, 255, 0.18);
+  --glass-border-icon: rgba(16, 8, 8, 0.326);
+
+  --shadow-light: rgba(0, 0, 0, 0.2);
+  --shadow-strong: rgba(0, 0, 0, 0.493);
+
+  --font-text: "DM Sans", sans-serif;
+  --font-title-aside: "Andalus", serif;
+  --font-navbar: "Amiri Quran", serif;
+
+  --animation-duration: 1.25s;
+  --transition-duration: 0.5s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @font-face {
@@ -18,7 +39,8 @@ body {
 
 @theme {
   --font-amiri: "Amiri Quran", serif;
-  --font-text: "Inter", sans-serif;
+  --font-title: "EB Garamond", serif;
+  /* --font-text: "Inter", sans-serif; */
   --font-andalus: "Andalus", serif;
   --color-glass-light: rgba(255, 255, 255, 0.1);
   --color-glass-transparent: rgba(255, 255, 255, 0);
@@ -30,6 +52,10 @@ body {
   .bar{
     @apply block w-7.5 h-[3.5px] mx-auto bg-white rounded-[5px] transition-transform duration-300 ease-in-out lg:hidden
   }
+
+  /* .hero-title{
+    @apply "text-nowrap text-[var(--color-gold)] font-[var(--font-title)] text-[clamp(4.5rem,13vw,22rem)] mix-blend-color-burn bg-[linear-gradient(110deg,var(--color-gold)_0%,var(--color-gold)_40%,#ffdd8b_50%,var(--color-gold)_60%,var(--color-gold)_100%)] bg-[length:250%_100%] bg-clip-text"
+  } */
 }
 
 @utility glass {
@@ -45,4 +71,47 @@ body {
 
 .hover:hover{
   color: #9e8a45;
+}
+
+/* .hero-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72vh;
+  height: 72svh;
+  color: var(--color-gold);
+  font-family: var(--font-title);
+  font-size: clamp(4.5rem, 13vw, 22rem);
+  mix-blend-mode: color-burn;
+  background: linear-gradient(110deg,
+      var(--color-gold) 0%,
+      var(--color-gold) 40%,
+      #ffdd8b 50%,
+      var(--color-gold) 60%,
+      var(--color-gold) 100%);
+
+  background-size: 250% 100%;
+  background-position: -180% 0;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* -webkit-text-fill-color: transparent; */
+
+  /* animation:
+    shine 13s linear infinite,
+    fadeInUp4 var(--animation-duration) var(--ease-out) forwards;
+} */
+
+.social-footer {
+  display: flex;
+  gap: 5px;
+  margin-left: 2rem;
+  position: absolute;
+  bottom: 0.5rem;
+  z-index: 10;
+}
+
+.social-icon {
+  width: clamp(32px, 2.4vw, 50px);
+  height: clamp(32px, 2.4vw, 50px);
 }

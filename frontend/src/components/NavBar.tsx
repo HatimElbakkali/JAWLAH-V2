@@ -85,7 +85,7 @@ export default function NavBar() {
           onClick={() => setOpenNavToggle((prev) => !prev)}
         >
           <span
-            className="glass absolute inset-0 rounded-full"
+            className="absolute inset-0 rounded-full"
             aria-hidden="true"
           />
           <motion.div

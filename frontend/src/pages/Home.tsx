@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { motion, type Variants, MotionConfig } from "framer-motion";
+import { Link } from "react-router-dom";
 import groupPeopleCamelsDesert from "../assets/images/group-people-camels-desert.webp";
 import Mountain from "../assets/images/Mountain.webp";
-import NavBar from "../components/NavBar";
 import { socialLinks } from "../data/socialLinks";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -17,15 +17,16 @@ const socialItem: Variants = {
   show: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.5, ease } },
 };
 
+const MotionLink = motion.create(Link);
+
 export default function Home() {
-  const [heroLoaded, setHeroLoaded] = useState(false);
-  const [mountainLoaded, setMountainLoaded] = useState(false);
+  const [heroLoaded, setHeroLoaded] = useState<boolean>(false);
+  const [mountainLoaded, setMountainLoaded] = useState<boolean>(false);
   const ready = heroLoaded && mountainLoaded;
 
   return (
     <MotionConfig reducedMotion="user">
-      <NavBar />
-      <main className="relative h-svh overflow-hidden">
+      <main className="relative h-svh overflow-hidden bg-linear-to-b from-[#5b86c4] to-[#d9b98a]">
         <motion.div
           className="absolute inset-0 origin-bottom"
           initial={{ scale: 1.12, opacity: 0 }}
@@ -61,9 +62,9 @@ export default function Home() {
                 },
               }}
             >
-              JAWLAH
+              JAWLAH{""}
               <span
-                className="font-amiri-quran text-brand-brown"
+                className="font-amiri-quran text-brown"
                 aria-hidden="true"
               >
                 .
@@ -76,6 +77,7 @@ export default function Home() {
             src={Mountain}
             alt=""
             decoding="async"
+            fetchPriority="high"
             onLoad={() => setMountainLoaded(true)}
             initial={{ y: 45 }}
             animate={ready ? { y: 0 } : {}}
@@ -84,8 +86,8 @@ export default function Home() {
         </motion.div>
 
         <div className="absolute bottom-0 left-0 mb-16 flex w-full justify-center">
-          <motion.a
-            href="/tour"
+          <MotionLink
+            to="/tour"
             className="glass font-inter rounded-[clamp(12px,1vw,16px)] px-3 py-1.75 text-[17px] text-white"
             initial={{ opacity: 0, y: 30 }}
             animate={
@@ -100,8 +102,8 @@ export default function Home() {
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.97, y: 0 }}
           >
-            Discover <span className="font-eb-garamond">JAWLAHh.</span>
-          </motion.a>
+            Discover <span className="font-eb-garamond">JAWLAH.</span>
+          </MotionLink>
         </div>
       </main>
 
@@ -113,6 +115,8 @@ export default function Home() {
       >
         {socialLinks.map((social) => (
           <motion.a
+            target="_blank"
+            rel="noopener noreferrer"
             className="glass flex size-[clamp(38px,2.8vw,58px)] items-center justify-center rounded-lg"
             whileHover={{ scale: 1.1, y: -3 }}
             whileTap={{ scale: 0.9 }}

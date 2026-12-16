@@ -1,8 +1,8 @@
+import { NavLinks } from "../data/navLinks.ts";
+import LogoJawlah from "../assets/logos/JawlahV2.webp";
 import { useState } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import LogoJawlah from "../assets/logos/JawlahV2.webp";
-import { NavLinks } from "../data/navLinks.ts";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 
 const headerVariants: Variants = {
   hidden: { y: -80 },
@@ -63,14 +63,14 @@ export default function NavBar() {
         whileTap={{ scale: 0.95 }}
         className="glass flex h-14 w-14 items-center justify-center rounded-full lg:h-19 lg:w-28 lg:rounded-t-none lg:rounded-b-4xl"
       >
-        <NavLink to="/">
+        <Link to="/">
           <img
             className="size-12 lg:size-22 object-contain"
             fetchPriority="high"
             src={LogoJawlah}
             alt="Jawlah"
           />
-        </NavLink>
+        </Link>
       </motion.div>
 
       <nav aria-label="Main navigation">
@@ -127,7 +127,7 @@ export default function NavBar() {
                       end={link.path === "/"}
                       className={({ isActive }) =>
                         `block whitespace-nowrap font-andalus text-[2rem] font-thin transition-colors duration-500 ${
-                          isActive ? "text-[#9e8a45]" : "text-white"
+                          isActive ? "text-gold" : "text-white"
                         }`
                       }
                       onClick={() => setOpenNavToggle(false)}
@@ -143,17 +143,17 @@ export default function NavBar() {
                 >
                   <a
                     href="mailto:jawlah.contact@gmail.com"
-                    className="font-text text-[0.95rem] font-medium text-[#9e8a45] underline transition-colors duration-300"
+                    className="font-text text-[0.95rem] font-medium text-gold underline transition-colors duration-300"
                   >
                     jawlah.contact@gmail.com
                   </a>
                   <a
                     href="tel:+212600000000"
-                    className="font-text text-[0.95rem] font-medium text-[#9e8a45] underline transition-colors duration-300"
+                    className="font-inter text-[0.95rem] font-medium text-gold underline transition-colors duration-300"
                   >
                     +212 6 00 00 00 00
                   </a>
-                  <p className="font-text mt-2 text-[0.85rem] leading-normal text-white">
+                  <p className="font-inter mt-2 text-[0.85rem] leading-normal text-white">
                     Erg Chebbi, Merzouga Desert,
                     <br />
                     Drâa-Tafilalet Region,
@@ -184,8 +184,8 @@ export default function NavBar() {
                   to={link.path}
                   end={link.path === "/"}
                   className={({ isActive }) =>
-                    `inline-block font-amiri-quran text-[23px] whitespace-nowrap hover:text-[#9e8a45] pb-5 transition-colors duration-300 ${
-                      isActive ? "text-[#9e8a45]" : "text-white"
+                    `inline-block font-amiri-quran text-[23px] whitespace-nowrap hover:text-gold pb-5 transition-colors duration-300 ${
+                      isActive ? "text-gold" : "text-white"
                     }`
                   }
                 >

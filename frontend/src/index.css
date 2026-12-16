@@ -14,12 +14,6 @@
   --font-inter: "Inter", sans-serif;
   --font-andalus: "Andalus", serif;
 
-  /* Glass Effect */
-  --color-glass-bg: rgba(255, 255, 255, 0.1);
-  --color-glass-bg-transparent: rgba(255, 255, 255, 0);
-  --color-glass-border: rgba(255, 255, 255, 0.18);
-  --color-shadow: rgba(0, 0, 0, 0.4);
-
   /* Brand Colors */
   --color-gold: #9e8a45;
   --color-brown: #231709;
@@ -38,18 +32,6 @@
     @apply bg-linear-to-br from-white/25 to-white/5 border border-white/30 backdrop-blur-[10px] shadow-[0_0_4px_rgba(0,0,0,0.2)]
   }
 }
-
-/* @utility glass {
-  background: linear-gradient(
-    135deg,
-    var(--color-glass-bg),
-    var(--color-glass-bg-transparent)
-  );
-  border: 1px solid var(--color-glass-border);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 0 4px var(--color-shadow);
-} */
 
 @keyframes shine {
   0% {

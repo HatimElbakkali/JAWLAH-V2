@@ -139,17 +139,17 @@ export default function NavBar() {
 
                 <motion.div
                   variants={mobileItemVariants}
-                  className="mt-13 flex flex-col gap-2 font-[DM_Sans,sans-serif]"
+                  className="mt-13 flex flex-col gap-2"
                 >
                   <a
                     href="mailto:jawlah.contact@gmail.com"
-                    className="font-text text-[0.95rem] font-medium text-gold underline transition-colors duration-300"
+                    className="font-inter text-[0.95rem] text-gold underline transition-colors duration-300"
                   >
                     jawlah.contact@gmail.com
                   </a>
                   <a
                     href="tel:+212600000000"
-                    className="font-inter text-[0.95rem] font-medium text-gold underline transition-colors duration-300"
+                    className="font-inter text-[0.95rem] text-gold underline transition-colors duration-300"
                   >
                     +212 6 00 00 00 00
                   </a>

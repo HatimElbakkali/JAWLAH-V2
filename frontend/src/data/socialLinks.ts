@@ -1,4 +1,4 @@
-import instagramIcon from "../assets/icons/Instagram.png";
+import instagramIcon from "../assets/icons/Instagram.svg";
 import facebookIcon from "../assets/icons/facebook.svg";
 import xIcon from "../assets/icons/X.svg";
 import youtubeIcon from "../assets/icons/Youtube.svg";

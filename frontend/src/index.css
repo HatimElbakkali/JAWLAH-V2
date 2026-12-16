@@ -25,7 +25,7 @@
   }
 
   .hero-title {
-    @apply font-eb-garamond font-bold text-nowrap leading-none translate-y-[35%] text-7xl lg:text-[196px] text-transparent mix-blend-color-burn bg-[linear-gradient(110deg,#9e8a45_0%,#9e8a45_40%,#ffdd8b_50%,#9e8a45_60%,#9e8a45_100%)] bg-size-[250%_100%] bg-clip-text animate-[shine_13s_linear_infinite];
+    @apply font-eb-garamond font-semibold text-nowrap leading-none translate-y-[35%] text-7xl lg:text-[196px] text-transparent mix-blend-color-burn bg-[linear-gradient(110deg,#9e8a45_0%,#9e8a45_40%,#ffdd8b_50%,#9e8a45_60%,#9e8a45_100%)] bg-size-[250%_100%] bg-clip-text animate-[shine_13s_linear_infinite];
   }
 
   .glass{
@@ -33,6 +33,7 @@
   }
 }
 
+/* Animtion Hero Title */
 @keyframes shine {
   0% {
     background-position: -180% 0;

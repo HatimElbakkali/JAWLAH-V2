@@ -66,9 +66,9 @@ export default function NavBar() {
         <Link to="/">
           <img
             className="size-12 lg:size-22 object-contain"
-            fetchPriority="high"
             src={LogoJawlah}
             alt="Jawlah"
+            aria-label="Jawlah home"
           />
         </Link>
       </motion.div>

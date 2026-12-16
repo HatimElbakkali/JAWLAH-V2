@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, type Variants, MotionConfig } from "framer-motion";
 import { Link } from "react-router-dom";
 import groupPeopleCamelsDesert from "../assets/images/group-people-camels-desert.webp";
@@ -23,6 +23,19 @@ export default function Home() {
   const [heroLoaded, setHeroLoaded] = useState<boolean>(false);
   const [mountainLoaded, setMountainLoaded] = useState<boolean>(false);
   const ready = heroLoaded && mountainLoaded;
+  const heroRef = useRef<HTMLImageElement>(null);
+  const mountainRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (heroRef.current?.complete) setHeroLoaded(true);
+    if (mountainRef.current?.complete) setMountainLoaded(true);
+
+    const t = setTimeout(() => {
+      setHeroLoaded(true);
+      setMountainLoaded(true);
+    }, 3000);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -34,12 +47,14 @@ export default function Home() {
           transition={{ duration: 2, ease }}
         >
           <img
+            ref={heroRef}
             className="h-full w-full object-cover"
             src={groupPeopleCamelsDesert}
             alt=""
             fetchPriority="high"
             decoding="async"
             onLoad={() => setHeroLoaded(true)}
+            onError={() => setHeroLoaded(true)}
           />
 
           <div className="absolute inset-x-0 bottom-[55svh] flex justify-center px-4 lg:bottom-[50svh] lg:px-8">
@@ -63,22 +78,20 @@ export default function Home() {
               }}
             >
               JAWLAH{""}
-              <span
-                className="font-amiri-quran text-brown"
-                aria-hidden="true"
-              >
+              <span className="font-amiri-quran text-brown" aria-hidden="true">
                 .
               </span>
             </motion.h1>
           </div>
 
           <motion.img
+            ref={mountainRef}
             className="absolute bottom-0 h-[55svh] w-full object-cover object-top"
             src={Mountain}
             alt=""
             decoding="async"
-            fetchPriority="high"
             onLoad={() => setMountainLoaded(true)}
+            onError={() => setMountainLoaded(true)}
             initial={{ y: 45 }}
             animate={ready ? { y: 0 } : {}}
             transition={{ duration: 1.25, ease }}
@@ -88,7 +101,7 @@ export default function Home() {
         <div className="absolute bottom-0 left-0 mb-16 flex w-full justify-center">
           <MotionLink
             to="/tour"
-            className="glass font-inter rounded-[clamp(12px,1vw,16px)] px-3 py-1.75 text-[17px] text-white"
+            className="glass font-inter font-normal rounded-[clamp(12px,1vw,16px)] px-3 py-1.75 text-[17px] text-white"
             initial={{ opacity: 0, y: 30 }}
             animate={
               ready
@@ -102,7 +115,8 @@ export default function Home() {
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.97, y: 0 }}
           >
-            Discover <span className="font-eb-garamond">JAWLAH.</span>
+            Discover{" "}
+            <span className="font-eb-garamond font-normal">JAWLAH.</span>
           </MotionLink>
         </div>
       </main>

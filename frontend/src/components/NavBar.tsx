@@ -77,29 +77,34 @@ export default function NavBar() {
         <motion.button
           aria-label="Toggle navigation menu"
           aria-expanded={openNavToggle}
+          aria-controls="mobile-menu"
           type="button"
-          className="relative z-1001 glass flex h-14 w-14 items-center justify-center ml-auto rounded-full lg:hidden touch-manipulation [-webkit-tap-highlight-color:transparent]"
-          whileTap={{ scale: 0.9 }}
+          className="relative z-1001 ml-auto flex h-14 w-14 items-center justify-center rounded-full lg:hidden touch-manipulation [-webkit-tap-highlight-color:transparent]"
+          whileTap={{ scale: 0.92 }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
           onClick={() => setOpenNavToggle((prev) => !prev)}
         >
+          <span
+            className="glass absolute inset-0 rounded-full"
+            aria-hidden="true"
+          />
           <motion.div
             className="bar absolute"
-            style={{ transformOrigin: "center" }}
+            style={{ transformOrigin: "center", willChange: "transform" }}
             initial={false}
             animate={
               openNavToggle ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }
             }
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
           />
           <motion.div
             className="bar absolute"
-            style={{ transformOrigin: "center" }}
+            style={{ transformOrigin: "center", willChange: "transform" }}
             initial={false}
             animate={
               openNavToggle ? { rotate: -45, y: 0 } : { rotate: 0, y: 4 }
             }
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
           />
         </motion.button>
 

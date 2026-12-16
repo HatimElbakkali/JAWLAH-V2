@@ -21,15 +21,15 @@
 
 @layer components {
   .bar {
-    @apply block w-7.5 h-[3.5px] mx-auto bg-white rounded-[5px] transition-transform duration-300 ease-in-out lg:hidden;
+    @apply block w-7.5 h-[3.5px] mx-auto bg-white rounded-[5px] lg:hidden;
   }
 
   .hero-title {
     @apply font-eb-garamond font-semibold text-nowrap leading-none translate-y-[35%] text-7xl lg:text-[196px] text-transparent mix-blend-color-burn bg-[linear-gradient(110deg,#9e8a45_0%,#9e8a45_40%,#ffdd8b_50%,#9e8a45_60%,#9e8a45_100%)] bg-size-[250%_100%] bg-clip-text animate-[shine_13s_linear_infinite];
   }
 
-  .glass{
-    @apply bg-linear-to-br from-white/25 to-white/5 border border-white/30 backdrop-blur-[10px] shadow-[0_0_4px_rgba(0,0,0,0.2)]
+  .glass {
+    @apply bg-linear-to-br from-white/25 to-white/5 border border-white/30 backdrop-blur-[10px] shadow-[0_0_4px_rgba(0,0,0,0.2)];
   }
 }
 

@@ -2,21 +2,33 @@
 
 @font-face {
   font-family: "Andalus";
-  src: url("./assets/fonts/Andalus.woff2") format("truetype");
+  src: url("./assets/fonts/Andalus.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
-@theme static {
+@theme {
   /* Typography */
   --font-amiri-quran: "Amiri Quran", serif;
   --font-eb-garamond: "EB Garamond", serif;
-  --font-inter: "Inter", sans-serif;
+  --font-DmSans: "DM Sans", sans-serif;
   --font-andalus: "Andalus", serif;
 
   /* Brand Colors */
   --color-gold: #9e8a45;
   --color-brown: #231709;
+
+  /* Animation */
+  --animate-ticker-move: ticker-move 30s linear infinite;
+}
+
+@layer base {
+  html {
+    scrollbar-width: none;       
+  }
+  html::-webkit-scrollbar {
+    display: none;     
+  }
 }
 
 @layer components {
@@ -25,15 +37,24 @@
   }
 
   .hero-title {
-    @apply font-eb-garamond font-semibold text-nowrap leading-none translate-y-[35%] text-7xl lg:text-[196px] text-transparent mix-blend-color-burn bg-[linear-gradient(110deg,#9e8a45_0%,#9e8a45_40%,#ffdd8b_50%,#9e8a45_60%,#9e8a45_100%)] bg-size-[250%_100%] bg-clip-text animate-[shine_13s_linear_infinite];
+    @apply font-eb-garamond font-semibold text-nowrap leading-none translate-y-[35%] text-7xl lg:text-[196px] 2xl:text-[260px] text-transparent mix-blend-color-burn bg-[linear-gradient(110deg,#9e8a45_0%,#9e8a45_40%,#ffdd8b_50%,#9e8a45_60%,#9e8a45_100%)] bg-size-[250%_100%] bg-clip-text animate-[shine_13s_linear_infinite];
+  }
+  
+  .hero-activity-tag{
+    @apply text-[10px] md:text-[13px] 2xl:text-[16px] font-DmSans font-light
   }
 
-  .glass {
-    @apply bg-linear-to-br from-white/25 to-white/5 border border-white/30 backdrop-blur-[10px] shadow-[0_0_4px_rgba(0,0,0,0.2)];
+  .dot-separator{
+    @apply text-[16px] leading-5 font-DmSans font-extrabold text-black mx-1.5
   }
+
 }
 
-/* Animtion Hero Title */
+@utility glass {
+  @apply bg-linear-to-br from-white/25 to-white/5 border border-white/30 backdrop-blur-[10px] shadow-[0_0_4px_rgba(0,0,0,0.2)] bg-black/5;
+}
+
+/* Animtion Hero Title in Home */
 @keyframes shine {
   0% {
     background-position: -180% 0;
@@ -42,4 +63,10 @@
   100% {
     background-position: 180% 0;
   }
+}
+
+/* Animtion ticker in Tour */
+@keyframes ticker-move {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }

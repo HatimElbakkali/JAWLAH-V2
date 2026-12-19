@@ -45,11 +45,6 @@ const heading: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
 };
 
-const lineGrow: Variants = {
-  hidden: { scaleX: 0 },
-  show: { scaleX: 1, transition: { duration: 0.9, ease } },
-};
-
 export default function Tour() {
   const [loaded, setLoaded] = useState(false);
 

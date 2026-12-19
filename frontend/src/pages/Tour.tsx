@@ -3,6 +3,8 @@ import { motion, MotionConfig, type Variants } from "framer-motion";
 import DesertView from "../assets/images/Desert.webp";
 import arrowDown from "../assets/icons/arrow-down.png";
 import { tourActivities, duplicatedTickerFeatures } from "../data/tour";
+import ToursSection from "../sections/tour/ToursSection";
+import PackSection from "../sections/tour/PackSection";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -17,8 +19,6 @@ const fadeUp: Variants = {
 };
 
 const titleWords = "Desert Adventure Journey".split(" ");
-console.log(titleWords);
-
 
 const wordReveal: Variants = {
   hidden: { y: "110%" },
@@ -38,6 +38,16 @@ const tag: Variants = {
     filter: "blur(0px)",
     transition: { duration: 0.7, ease },
   },
+};
+
+const heading: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+};
+
+const lineGrow: Variants = {
+  hidden: { scaleX: 0 },
+  show: { scaleX: 1, transition: { duration: 0.9, ease } },
 };
 
 export default function Tour() {
@@ -65,7 +75,7 @@ export default function Tour() {
           animate={loaded ? "show" : "hidden"}
         >
           <h1 className="flex flex-wrap justify-center gap-x-3 font-andalus text-3xl md:text-5xl text-black xl:text-[52px] 2xl:text-6xl">
-            {titleWords.map((word:string) => (
+            {titleWords.map((word: string) => (
               <span key={word} className="overflow-hidden pb-1">
                 <motion.span className="inline-block" variants={wordReveal}>
                   {word}
@@ -90,7 +100,7 @@ export default function Tour() {
               >
                 <span className="hero-activity-tag">{activity.title}</span>
                 <span className="dot-separator" aria-hidden="true">
-                  {activity.dot}
+                  {activity.separator}
                 </span>
               </motion.li>
             ))}
@@ -98,7 +108,7 @@ export default function Tour() {
 
           <motion.a
             href="#slide"
-            className="font-DmSans mt-3 flex w-32 items-center justify-center rounded-[10px] border border-black/60 py-0.75 text-[13px] font-light text-black"
+            className="font-DmSans mt-3 flex w-28 items-center justify-center rounded-[10px] border border-black/60 py-0.75 text-[13px] font-light text-black"
             variants={fadeUp}
             whileHover={{
               scale: 1.06,
@@ -133,6 +143,37 @@ export default function Tour() {
           ))}
         </div>
       </div>
+
+      <section className="w-full bg-bg px-4 md:px-8">
+        <motion.div
+          className="py-10 text-center md:py-22"
+          variants={heading}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.6 }}
+        >
+          <h2 id="slide" className="font-andalus text-3xl md:text-[44px]">
+            Desert Adventure Activities
+          </h2>
+        </motion.div>
+        <ToursSection />
+        <motion.div
+          className="pt-10 text-center md:pt-22"
+          variants={heading}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.6 }}
+        >
+          <motion.h2
+            className="font-andalus text-3xl md:text-[44px]"
+            variants={fadeUp}
+          >
+            Desert Adventure Pack
+          </motion.h2>
+        </motion.div>
+        <PackSection />
+        <div className="h-20"/>
+      </section>
     </MotionConfig>
   );
 }

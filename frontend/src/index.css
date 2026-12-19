@@ -17,6 +17,7 @@
   /* Brand Colors */
   --color-gold: #9e8a45;
   --color-brown: #231709;
+  --color-bg: #b2ae8a;
 
   /* Animation */
   --animate-ticker-move: ticker-move 30s linear infinite;
@@ -24,10 +25,11 @@
 
 @layer base {
   html {
-    scrollbar-width: none;       
+    scrollbar-width: none;
+    scroll-behavior: smooth;
   }
   html::-webkit-scrollbar {
-    display: none;     
+    display: none;
   }
 }
 
@@ -39,15 +41,14 @@
   .hero-title {
     @apply font-eb-garamond font-semibold text-nowrap leading-none translate-y-[35%] text-7xl lg:text-[196px] 2xl:text-[260px] text-transparent mix-blend-color-burn bg-[linear-gradient(110deg,#9e8a45_0%,#9e8a45_40%,#ffdd8b_50%,#9e8a45_60%,#9e8a45_100%)] bg-size-[250%_100%] bg-clip-text animate-[shine_13s_linear_infinite];
   }
-  
-  .hero-activity-tag{
-    @apply text-[10px] md:text-[13px] 2xl:text-[16px] font-DmSans font-light
+
+  .hero-activity-tag {
+    @apply text-[10px] md:text-[13px] 2xl:text-[16px] font-DmSans font-light;
   }
 
-  .dot-separator{
-    @apply text-[16px] leading-5 font-DmSans font-extrabold text-black mx-1.5
+  .dot-separator {
+    @apply text-[16px] leading-5 font-DmSans font-extrabold text-black mx-1.5;
   }
-
 }
 
 @utility glass {
@@ -67,6 +68,10 @@
 
 /* Animtion ticker in Tour */
 @keyframes ticker-move {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }

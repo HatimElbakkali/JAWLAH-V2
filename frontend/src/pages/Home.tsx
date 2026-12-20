@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 import hero640 from "../assets/images/group-people-camels-desert-640.webp";
 import hero1080 from "../assets/images/group-people-camels-desert-1080.webp";
 import hero1600 from "../assets/images/group-people-camels-desert-1600.webp";
-import mountain1200 from "../assets/images/Mountain-1200.webp";
-import mountain800 from "../assets/images/Mountain-800.webp";
+import Mountain from "../assets/images/Mountain.webp";
 import { socialLinks } from "../data/socialLinks";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -98,11 +97,7 @@ export default function Home() {
           <motion.img
             ref={mountainRef}
             className="absolute bottom-0 h-[55svh] w-full object-cover object-top"
-            src={mountain1200}
-            srcSet={`${mountain800} 800w, ${mountain1200} 1200w`}
-            sizes="100vw"
-            width={1200}
-            height={386}
+            src={Mountain}
             alt=""
             decoding="async"
             onLoad={() => setMountainLoaded(true)}

@@ -1,6 +1,20 @@
+import Hero from "../sections/booking/Hero.tsx";
+import BehindSection from "../sections/booking/BehindSection.tsx";
+import WhySection from "../sections/booking/WhySection.tsx";
+import Testimonials from "../sections/booking/Testimonials.tsx";
+import Closing from "../sections/booking/Closing.tsx";
+import CtaSection from "../sections/booking/CtaSection.tsx";
 
 export default function About() {
   return (
-    <div>About</div>
-  )
+      <main className="bg-bg h-full max-w-375 mx-auto overflow-hidden">
+        <Hero />
+        <BehindSection />
+        <WhySection />
+        <Testimonials />
+        <Closing />
+        <CtaSection />
+        <div className="h-10 md:h-20"></div>
+      </main>
+  );
 }

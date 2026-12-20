@@ -1,3 +1,22 @@
+// Images
+import camelImage from "../assets/images/Camel-Riding.webp";
+import quadImage from "../assets/images/Quad-bike.webp";
+import sandboardingImage from "../assets/images/Sandbording.webp";
+import desertCarImage from "../assets/images/car-4.webp";
+import desertPackageImage from "../assets/images/pack.webp";
+
+// Icons
+import camelIcon from "../assets/icons/camel.png";
+import quadIcon from "../assets/icons/Quad-bike.png";
+import sandboardingIcon from "../assets/icons/Sandbording.png";
+import desertCarIcon from "../assets/icons/Car-4-desert.png";
+
+// Icons Detaills
+import location from "../../src/assets/icons/placeholder.png"
+import duration from "../../src/assets/icons/duration.png"
+import audience from "../../src/assets/icons/group.png"
+import guide from "../../src/assets/icons/guid.png"
+import price from "../../src/assets/icons/money.png"
 export interface TourActivity {
   id: number;
   title: string;
@@ -50,25 +69,6 @@ export interface TourPackage extends Omit<Tour, "icon"> {
   subtitle: string;
 }
 
-// Images
-import camelImage from "../assets/images/Camel-Riding.webp";
-import quadImage from "../assets/images/Quad-bike.webp";
-import sandboardingImage from "../assets/images/Sandbording.webp";
-import desertCarImage from "../assets/images/car-4.webp";
-import desertPackageImage from "../assets/images/pack.webp";
-
-// Icons
-import camelIcon from "../assets/icons/camel.png";
-import quadIcon from "../assets/icons/Quad-bike.png";
-import sandboardingIcon from "../assets/icons/Sandbording.png";
-import desertCarIcon from "../assets/icons/Car-4-desert.png";
-
-// Icons Detaills
-import location from "../../src/assets/icons/placeholder.png"
-import duration from "../../src/assets/icons/duration.png"
-import audience from "../../src/assets/icons/group.png"
-import guide from "../../src/assets/icons/guid.png"
-import price from "../../src/assets/icons/money.png"
 
 export type TourDetailKey =
   | "location"

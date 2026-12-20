@@ -1,5 +1,5 @@
-import { NavLinks } from "../data/navLinks.ts";
-import LogoJawlah from "../assets/logos/JawlahV2.webp";
+import { NavLinks } from "../../data/navLinks";
+import LogoJawlah from "../../assets/logos/JawlahV2.webp";
 import { useState } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { NavLink, Link } from "react-router-dom";

@@ -62,7 +62,7 @@ export default function PackSection() {
         <article className="mt-8 flex flex-col gap-5">
           <motion.div
             variants={imageReveal}
-            className="group relative aspect-4/3 w-full overflow-hidden rounded-2xl shadow-md transition-shadow duration-500 hover:shadow-2xl md:aspect-2/1"
+            className="group relative size-50 w-full h-full overflow-hidden rounded-2xl shadow-md transition-shadow duration-500 hover:shadow-2xl md:aspect-auto"
           >
             <img
               src={pack.image}

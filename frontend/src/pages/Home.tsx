@@ -1,8 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, type Variants, MotionConfig } from "framer-motion";
 import { Link } from "react-router-dom";
-import groupPeopleCamelsDesert from "../assets/images/group-people-camels-desert.webp";
-import Mountain from "../assets/images/Mountain.webp";
+import hero640 from "../assets/images/group-people-camels-desert-640.webp";
+import hero1080 from "../assets/images/group-people-camels-desert-1080.webp";
+import hero1600 from "../assets/images/group-people-camels-desert-1600.webp";
+import mountain1200 from "../assets/images/Mountain-1200.webp";
+import mountain800 from "../assets/images/Mountain-800.webp";
 import { socialLinks } from "../data/socialLinks";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -42,15 +45,19 @@ export default function Home() {
       <main className="relative h-svh overflow-hidden bg-linear-to-b from-[#5b86c4] to-[#d9b98a]">
         <motion.div
           className="absolute inset-0 origin-bottom"
-          initial={{ scale: 1.12, opacity: 0 }}
-          animate={ready ? { scale: 1, opacity: 1 } : {}}
-          transition={{ duration: 2, ease }}
+          initial={{ scale: 1.12 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2, ease: "easeOut" }}
         >
           <img
             ref={heroRef}
             className="h-full w-full object-cover"
-            src={groupPeopleCamelsDesert}
-            alt=""
+            src={hero1080}
+            srcSet={`${hero640} 640w, ${hero1080} 1080w, ${hero1600} 1600w`}
+            sizes="100vw"
+            width={2500}
+            height={1667}
+            alt="Caravane de chameaux dans le désert"
             fetchPriority="high"
             decoding="async"
             onLoad={() => setHeroLoaded(true)}
@@ -60,10 +67,14 @@ export default function Home() {
           <div className="absolute inset-x-0 bottom-[55svh] flex justify-center px-4 lg:bottom-[50svh] lg:px-8">
             <motion.h1
               className="hero-title"
-              initial={{ y: "160%", backgroundPosition: "100% 0%", opacity:0 }}
+              initial={{ y: "160%", backgroundPosition: "100% 0%", opacity: 0 }}
               animate={
                 ready
-                  ? { y: "0%", backgroundPosition: ["100% 0%", "0% 0%"], opacity: 1 }
+                  ? {
+                      y: "0%",
+                      backgroundPosition: ["100% 0%", "0% 0%"],
+                      opacity: 1,
+                    }
                   : {}
               }
               transition={{
@@ -87,7 +98,11 @@ export default function Home() {
           <motion.img
             ref={mountainRef}
             className="absolute bottom-0 h-[55svh] w-full object-cover object-top"
-            src={Mountain}
+            src={mountain1200}
+            srcSet={`${mountain800} 800w, ${mountain1200} 1200w`}
+            sizes="100vw"
+            width={1200}
+            height={386}
             alt=""
             decoding="async"
             onLoad={() => setMountainLoaded(true)}

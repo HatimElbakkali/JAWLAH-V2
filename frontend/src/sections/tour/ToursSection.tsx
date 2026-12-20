@@ -33,7 +33,7 @@ const fadeUp: Variants = {
 export default function ToursSection() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="mx-auto flex max-w-5xl flex-col gap-12 lg:gap-16">
+      <div className="mx-4 flex max-w-5xl flex-col gap-12 lg:gap-16">
         {tours.map((tour) => (
           <motion.article
             key={tour.id}
@@ -60,11 +60,11 @@ export default function ToursSection() {
             </motion.div>
 
             <motion.div
-              className="flex flex-col gap-1 lg:w-1/2"
+              className="flex flex-col gap-2 lg:w-1/2"
               variants={textBlock}
             >
               <motion.h3
-                className="font-andalus flex items-center gap-2 text-2xl md:text-3xl"
+                className="font-andalus flex items-center gap-2 text-[28px] md:text-3xl"
                 variants={fadeUp}
               >
                 {tour.title}

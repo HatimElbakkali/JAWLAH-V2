@@ -50,7 +50,7 @@ export default function Tour() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative h-svh overflow-hidden bg-linear-to-b from-[#9fb8d6] via-[#a45f3f] to-[#813411]">
+      <section className="relative h-[70svh] overflow-hidden bg-linear-to-b from-[#9fb8d6] via-[#a45f3f] to-[#813411]">
         <motion.img
           className="absolute inset-0 h-full w-full object-cover object-center"
           src={DesertView}
@@ -64,7 +64,7 @@ export default function Tour() {
         />
 
         <motion.div
-          className="absolute inset-0 mt-[25svh] flex flex-col items-center justify-start  text-center 2xl:mt-[30svh]"
+          className="absolute inset-0 mt-[17svh] flex flex-col items-center justify-start text-center 2xl:mt-[30svh]"
           variants={content}
           initial="hidden"
           animate={loaded ? "show" : "hidden"}
@@ -80,7 +80,7 @@ export default function Tour() {
           </h1>
 
           <motion.p
-            className="font-DmSans text-[13px] font-medium tracking-tighter text-black md:text-lg xl:text-[18px] 2xl:text-xl"
+            className="font-DmSans text-[14px] font-normal tracking-tighter text-black md:text-lg xl:text-[18px] 2xl:text-xl"
             variants={fadeUp}
           >
             A magical tour through the sand dunes – minutes of delight

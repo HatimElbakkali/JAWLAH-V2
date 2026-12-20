@@ -61,7 +61,7 @@ export default function Hero() {
 
         <motion.p
           variants={fadeUp}
-          className="text-justify font-DmSans font-normal text-base md:text-xl"
+          className="text-justify mt-2 font-DmSans font-normal text-base md:text-xl"
         >
           offers authentic desert adventure across the desert, allowing you to
           enjoy the beauty of the dunes, peaceful moments, and traditional

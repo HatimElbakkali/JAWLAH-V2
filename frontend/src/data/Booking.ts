@@ -1,9 +1,9 @@
 import camel from "../assets/images/Camel.webp";
 import quad from "../assets/images/men-Quad-Bike.webp";
-import safety from "../assets/Icons/Safety.svg";
-import desertArea from "../assets/Icons/desertArea.svg";
+import safety from "../assets/icons/Safety.svg";
+import desertArea from "../assets/icons/desertArea.svg";
 import duration from "../assets/icons/duration-outline.svg";
-import localExperience from "../assets/Icons/local-experience.svg";
+import localExperience from "../assets/icons/local-experience.svg";
 
 export interface TourImage {
   id: number;

@@ -43,7 +43,7 @@
   }
 
   .hero-activity-tag {
-    @apply text-[10px] md:text-[13px] 2xl:text-[16px] font-DmSans font-extralight;
+    @apply text-[10px] md:text-[13px] 2xl:text-[16px] font-DmSans font-light;
   }
 
   .dot-separator {

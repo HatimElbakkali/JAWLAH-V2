@@ -14,7 +14,7 @@ import "@fontsource/eb-garamond/600.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter basename="/JAWLAH-V2">
+    <BrowserRouter>
       <App />
     </BrowserRouter>
   </StrictMode>,

@@ -5,6 +5,7 @@ import arrowDown from "../assets/icons/arrow-down.png";
 import { tourActivities, duplicatedTickerFeatures } from "../data/tour";
 import ToursSection from "../sections/tour/ToursSection";
 import PackSection from "../sections/tour/PackSection";
+import Footer from "../components/layout/Footer";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -167,8 +168,9 @@ export default function Tour() {
           </motion.h2>
         </motion.div>
         <PackSection />
-        <div className="h-20"/>
+        <div className="h-20" />
       </section>
+      <Footer />
     </MotionConfig>
   );
 }

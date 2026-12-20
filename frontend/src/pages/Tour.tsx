@@ -50,7 +50,7 @@ export default function Tour() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative h-[70svh] overflow-hidden bg-linear-to-b from-[#9fb8d6] via-[#a45f3f] to-[#813411]">
+      <section className="relative h-[70svh] lg:h-svh overflow-hidden bg-linear-to-b from-[#9fb8d6] via-[#a45f3f] to-[#813411]">
         <motion.img
           className="absolute inset-0 h-full w-full object-cover object-center"
           src={DesertView}
@@ -64,7 +64,7 @@ export default function Tour() {
         />
 
         <motion.div
-          className="absolute inset-0 mt-[17svh] flex flex-col items-center justify-start text-center 2xl:mt-[30svh]"
+          className="absolute inset-0 mt-[17svh] lg:mt-[25svh] flex flex-col items-center justify-start text-center 2xl:mt-[30svh]"
           variants={content}
           initial="hidden"
           animate={loaded ? "show" : "hidden"}

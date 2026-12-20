@@ -7,8 +7,8 @@ import CtaSection from "../sections/booking/CtaSection.tsx";
 
 export default function About() {
   return (
-    <main className="bg-bg">
-      <div className="h-full max-w-375 px-2 md:px-2  overflow-hidden">
+    <main className="bg-bg overflow-hidden">
+      <div className="h-full max-w-375 px-2 md:px-2">
         <Hero />
         <BehindSection />
         <WhySection />

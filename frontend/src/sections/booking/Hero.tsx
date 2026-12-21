@@ -6,7 +6,7 @@ import {
   type Variants,
 } from "framer-motion";
 import ArrowDown from "../../assets/icons/arrow-down.png";
-import Brand from "../../components/ui/Brand";
+import Brand from "../../components/ui/LogoSecondary";
 import LogoJawlah from "../../assets/logos/Jawlah.webp";
 import DesertAndCamels from "../../assets/images/Desert-and-Camels.webp";
 

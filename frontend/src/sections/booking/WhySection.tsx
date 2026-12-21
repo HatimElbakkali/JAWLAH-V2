@@ -1,5 +1,5 @@
 import { motion, type Variants } from "framer-motion";
-import Brand from "../../components/ui/Brand";
+import Brand from "../../components/ui/LogoSecondary.tsx";
 import { features } from "../../data/Booking.ts";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];

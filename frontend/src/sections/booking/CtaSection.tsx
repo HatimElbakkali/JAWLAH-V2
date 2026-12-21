@@ -47,7 +47,7 @@ export default function CtaSection() {
     >
       <motion.img
         variants={camels}
-        className="mt-10 md:mt-20"
+        className="mt-10 md:mt-20 w-full"
         src={ShadowCamels}
         alt="Shadow Camels"
       />

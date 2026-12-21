@@ -27,10 +27,15 @@
   html {
     scrollbar-width: none;
     scroll-behavior: smooth;
+    color: black;
   }
   html::-webkit-scrollbar {
     display: none;
   }
+::selection {
+  background-color: var(--color-gold);
+  color: black;
+}
 }
 
 @layer components {
@@ -122,3 +127,5 @@
     transform: scaleX(1);
   }
 }
+
+

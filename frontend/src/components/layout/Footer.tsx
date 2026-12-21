@@ -1,5 +1,13 @@
+import { useRef } from "react";
 import { Icon } from "@iconify/react";
-import { MotionConfig, motion, type Variants } from "framer-motion";
+import {
+  MotionConfig,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "framer-motion";
 import logo from "../../assets/logos/Jawlah.webp";
 import dunes from "../../assets/images/dunes.webp";
 import { Link } from "react-router-dom";
@@ -20,7 +28,7 @@ const links: [label: string, href: string][] = [
   ["Contact Us", "/contact"],
 ];
 
-const MotionLink = motion.create(Link)
+const MotionLink = motion.create(Link);
 
 const socials: [name: string, icon: string, href: string][] = [
   ["X", "ri:twitter-x-fill", "#"],
@@ -52,13 +60,26 @@ const contacts: Contact[] = [
   },
 ];
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
+// l colonnes kaybanou wa7da mor wa7da
 const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.12 } },
 };
+// o west koll colonne, l elements kaybanou b tartib
+const column: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.06 } },
+};
 const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+};
+// l khet kaytrsem mn lwest
+const line: Variants = {
+  hidden: { scaleX: 0 },
+  show: { scaleX: 1, transition: { duration: 1.2, ease } },
 };
 
 const focus =
@@ -68,6 +89,15 @@ const underline =
   "bg-linear-to-r from-current to-current bg-no-repeat bg-right-bottom bg-[length:0%_1px] pb-0.5 transition-[background-size,color] duration-300 ease-out hover:bg-left-bottom hover:bg-[length:100%_1px] focus-visible:bg-left-bottom focus-visible:bg-[length:100%_1px] motion-reduce:transition-none";
 
 export default function Footer() {
+  const dunesRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  // parallax: dunes kaytl3ou m3a scroll
+  const { scrollYProgress } = useScroll({
+    target: dunesRef,
+    offset: ["start end", "end end"],
+  });
+  const dunesY = useTransform(scrollYProgress, [0, 1], ["25%", "0%"]);
+
   return (
     <MotionConfig reducedMotion="user">
       <footer className="overflow-hidden bg-brown font-DmSans font-extralight text-white">
@@ -76,58 +106,79 @@ export default function Footer() {
             variants={container}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.3 }}
             className="mx-auto max-w-6xl pt-10 lg:pt-14"
           >
             <div className="grid gap-8 pb-8 sm:grid-cols-2 lg:grid-cols-[1fr_200px_280px]">
               <motion.div
-                variants={item}
+                variants={column}
                 className="sm:col-span-2 lg:col-span-1"
               >
-                <img src={logo} alt="Jawlah" className="w-20 lg:w-24" />
-                <p className="mt-3 max-w-xs text-sm leading-relaxed lg:text-base">
+                <motion.img
+                  variants={item}
+                  src={logo}
+                  alt="Jawlah"
+                  className="w-20 lg:w-24"
+                />
+                <motion.p
+                  variants={item}
+                  className="mt-3 max-w-xs text-sm leading-relaxed lg:text-base"
+                >
                   Your gateway to authentic desert adventures in Morocco.
-                </p>
-                <ul className="mt-5 flex gap-2.5">
+                </motion.p>
+                <motion.ul variants={column} className="mt-5 flex gap-2.5">
                   {socials.map(([name, icon, href]) => (
-                    <li key={name}>
+                    <motion.li variants={item} key={name}>
                       <motion.a
                         href={href}
                         aria-label={name}
-                        whileHover={{ y: -2, scale: 1.02 }}
-                        whileTap={{ scale: 0.92 }}
+                        whileHover={{ y: -1 }}
+                        whileTap={{ scale: 0.94 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 22,
+                        }}
                         className={`grid h-9 w-9 place-items-center rounded-full! bg-gold text-brown lg:h-8 lg:w-8 ${focus}`}
                       >
                         <Icon icon={icon} width="18" height="18" />
                       </motion.a>
-                    </li>
+                    </motion.li>
                   ))}
-                </ul>
+                </motion.ul>
               </motion.div>
 
-              <motion.nav variants={item} aria-label="Footer">
-                <h2 className={heading}>NAVIGATION</h2>
+              <motion.nav variants={column} aria-label="Footer">
+                <motion.h2 variants={item} className={heading}>
+                  NAVIGATION
+                </motion.h2>
                 <ul className="space-y-1.5 text-sm lg:text-base">
                   {links.map(([label, href]) => (
-                    <li key={label}>
+                    <motion.li variants={item} key={label}>
                       <MotionLink
+                        whileHover={{ x: 1 }}
                         to={href}
-                        whileHover={{ x: 0.5 }}
                         className={`inline-block hover:text-[#c4aa5c] ${focus}`}
                       >
                         {label}
                       </MotionLink>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               </motion.nav>
 
-              <motion.div variants={item}>
-                <h2 className={heading}>CONTACTS</h2>
+              <motion.div variants={column}>
+                <motion.h2 variants={item} className={heading}>
+                  CONTACTS
+                </motion.h2>
                 <address className="not-italic">
                   <ul className="space-y-3 text-sm lg:text-base">
                     {contacts.map(({ icon, text, href, width, height }) => (
-                      <li key={icon} className="flex items-start gap-3">
+                      <motion.li
+                        variants={item}
+                        key={icon}
+                        className="flex items-start gap-3"
+                      >
                         <Icon
                           icon={icon}
                           width={width}
@@ -146,20 +197,22 @@ export default function Footer() {
                             {text}
                           </span>
                         )}
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
                 </address>
               </motion.div>
             </div>
 
+            <motion.div variants={line} className="h-px bg-white/10" />
+
             <motion.div
               variants={item}
-              className="flex flex-col items-center gap-3 border-t border-white/10 pt-5 text-center sm:flex-row sm:justify-between"
+              className="flex flex-col items-center gap-3 pt-5 text-center sm:flex-row sm:justify-between"
             >
               <p className="text-sm lg:text-[14px]">
                 © Copyright 2026{" "}
-                <span className="font-eb-garamond text-lg text-[#a8954f] lg:text-xl pl-2">
+                <span className="font-eb-garamond text-lg text-[#a8954f] lg:text-xl pl-1 lg:pl-2">
                   JAWLAH
                 </span>
               </p>
@@ -181,21 +234,14 @@ export default function Footer() {
           </motion.div>
         </div>
 
-        <motion.div
-          className="relative mt-4 overflow-hidden"
-          initial={{  y: 80 }}
-          whileInView={{  y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-        >
+        <div ref={dunesRef} className="relative mt-4 overflow-hidden">
           <motion.img
             src={dunes}
             alt=""
+            style={{ y: reduceMotion ? 0 : dunesY }}
             className="block h-28 w-full object-cover object-top sm:h-36 md:h-44 lg:h-[18vw]"
-            viewport={{ once: true }}
-            transition={{ duration: 2, ease: "easeOut" }}
           />
-        </motion.div>
+        </div>
       </footer>
     </MotionConfig>
   );

@@ -32,10 +32,10 @@
   html::-webkit-scrollbar {
     display: none;
   }
-::selection {
-  background-color: var(--color-gold);
-  color: black;
-}
+  ::selection {
+    background-color: var(--color-gold);
+    color: black;
+  }
 }
 
 @layer components {
@@ -127,5 +127,3 @@
     transform: scaleX(1);
   }
 }
-
-

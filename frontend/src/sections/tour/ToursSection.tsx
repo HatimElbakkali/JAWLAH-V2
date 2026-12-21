@@ -37,7 +37,7 @@ export default function ToursSection() {
         {tours.map((tour) => (
           <motion.article
             key={tour.id}
-            className="flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-10"
+            className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10"
             variants={card}
             initial="hidden"
             whileInView="show"
@@ -45,7 +45,7 @@ export default function ToursSection() {
           >
             <motion.div
               variants={imageReveal}
-              className="group relative aspect-3/2 w-full overflow-hidden rounded-2xl shadow-md transition-shadow duration-500 hover:shadow-2xl lg:w-1/2"
+              className="group relative w-full overflow-hidden rounded-2xl shadow-md transition-shadow duration-500 hover:shadow-2xl lg:w-[60%]"
             >
               <img
                 src={tour.image}
@@ -60,7 +60,7 @@ export default function ToursSection() {
             </motion.div>
 
             <motion.div
-              className="flex flex-col gap-2 lg:w-1/2"
+              className="flex flex-col gap-3 lg:gap-2 lg:w-1/2"
               variants={textBlock}
             >
               <motion.h3

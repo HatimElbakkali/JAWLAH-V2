@@ -48,7 +48,7 @@ export default function Footer() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            className="mx-auto max-w-6xl pt-10 lg:pt-14"
+            className="mx-auto max-w-8xl pt-10 lg:pt-14"
           >
             <div className="grid gap-8 pb-8 sm:grid-cols-2 lg:grid-cols-[1fr_200px_280px]">
               <motion.div

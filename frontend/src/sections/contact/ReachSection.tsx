@@ -63,7 +63,6 @@ export default function ReachSection() {
                   <motion.div
                     className="flex h-20 w-20 items-center justify-center rounded-br-2xl border-2 border-dashed border-black"
                     variants={iconBox}
-                    whileHover={{ rotate: 8, scale: 1.08 }}
                     transition={{ type: "spring", stiffness: 300, damping: 15 }}
                   >
                     <img className="size-8" src={icon} alt={alt} />
@@ -77,7 +76,7 @@ export default function ReachSection() {
                     </p>
                     <a
                       href={href}
-                      className="font-DmSans text-xl font-semibold 2xl:text-2xl"
+                      className="font-DmSans text-xl font-semibold 2xl:text-2xl hover:text-gold transition duration-300"
                     >
                       {link}
                     </a>
@@ -90,7 +89,7 @@ export default function ReachSection() {
 
         <div className="mt-10 flex justify-end xl:mt-20">
           <motion.div
-            className="w-full xl:w-[60%] 2xl:w-[56%]"
+            className="w-full xl:w-[56.5%] 2xl:w-[58%]"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: "some" }}

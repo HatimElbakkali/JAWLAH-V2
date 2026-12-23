@@ -10,7 +10,6 @@ export default function Contact() {
       <ReachSection />
       <MessageUS />
       <Footer />
-      {/* <div className="h-80" /> */}
     </main>
   );
 }

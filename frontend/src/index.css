@@ -37,6 +37,10 @@
     background-color: var(--color-gold);
     color: black;
   }
+
+  body{
+    background-color: var(--color-bg);
+  }
 }
 
 @layer components {

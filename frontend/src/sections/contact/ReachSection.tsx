@@ -26,10 +26,10 @@ const iconBox: Variants = {
 };
 
 const imageReveal: Variants = {
-  hidden: { opacity: 0, clipPath: "inset(0 0 0 100% round 16px)", scale: 1.1 },
+  hidden: { opacity: 0, clipPath: "inset(0 0 0 100%)", scale: 1.1 },
   show: {
     opacity: 1,
-    clipPath: "inset(0 0 0 0% round 16px)",
+    clipPath: "inset(0 0 0 0%)",
     scale: 1,
     transition: { duration: 1.3, ease },
   },
@@ -38,7 +38,7 @@ const imageReveal: Variants = {
 export default function ReachSection() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="reach" className="mx-6 mt-10 overflow-hidden lg:mt-20">
+      <section id="reach" className="mx-6 lg:mx-24 mt-10 overflow-hidden lg:mt-20 border-b lg:pb-32 pb-12">
         <div className="flex flex-col justify-around gap-10 lg:flex-row">
           <motion.h2
             className="font-andalus mb-10 text-4xl lg:text-6xl xl:w-140 2xl:text-7xl"
@@ -89,16 +89,20 @@ export default function ReachSection() {
         </div>
 
         <div className="mt-10 flex justify-end xl:mt-20">
-          <motion.img
-            src={camelWithMen}
-            className="w-full xl:w-[60%] 2xl:w-[58%]"
-            alt="Camels resting in the Merzouga Desert"
-            loading="lazy"
-            variants={imageReveal}
+          <motion.div
+            className="w-full xl:w-[60%] 2xl:w-[56%]"
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-          />
+            viewport={{ once: true, amount: "some" }}
+          >
+            <motion.img
+              src={camelWithMen}
+              alt="Camels resting in the Merzouga Desert"
+              className="block w-full"
+              variants={imageReveal}
+              decoding="async"
+            />
+          </motion.div>
         </div>
       </section>
     </MotionConfig>

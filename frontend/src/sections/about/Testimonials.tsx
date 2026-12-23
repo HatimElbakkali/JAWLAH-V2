@@ -1,5 +1,5 @@
 import { motion, type Variants } from "framer-motion";
-import { testimonials } from "../../data/Booking.ts";
+import { testimonials } from "../../data/about.ts";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -35,7 +35,7 @@ const authorIn: Variants = {
 const inView = {
   initial: "hidden",
   whileInView: "show",
-  viewport: { once: true, amount: "some" as const, margin: "0px 0px -80px 0px" },
+  viewport: { once: true, amount: 0.3, margin: "0px 0px -80px 0px" },
 };
 
 export default function Testimonials() {

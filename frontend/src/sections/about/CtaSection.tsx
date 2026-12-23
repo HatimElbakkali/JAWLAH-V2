@@ -11,11 +11,6 @@ const container: Variants = {
   show: { transition: { staggerChildren: 0.3 } },
 };
 
-const camels: Variants = {
-  hidden: { opacity: 0, scale: 1.08 },
-  show: { opacity: 1, scale: 1, transition: { duration: 1.4, ease } },
-};
-
 const blurUp: Variants = {
   hidden: { opacity: 0, y: 24, filter: "blur(10px)" },
   show: {
@@ -45,8 +40,7 @@ export default function CtaSection() {
       viewport={{ once: true, amount: 0.3 }}
       className="relative flex flex-col justify-center items-center"
     >
-      <motion.img
-        variants={camels}
+      <img
         className="mt-10 md:mt-20 w-full"
         src={ShadowCamels}
         alt="Shadow Camels"
@@ -59,9 +53,7 @@ export default function CtaSection() {
       </motion.p>
       <MotionLink
         variants={popIn}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.96 }}
-        className="font-andalus text-3xl md:text-5xl lg:text-6xl link-underline"
+        className="absolute font-andalus text-3xl md:text-5xl lg:text-6xl link-underline"
         to="/tour"
       >
         Book a Jawlah

@@ -1,6 +1,6 @@
 import { motion, type Variants } from "framer-motion";
 import Brand from "../../components/ui/LogoSecondary.tsx";
-import { tourImages } from "../../data/Booking.ts";
+import { tourImages } from "../../data/about.ts";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -36,8 +36,8 @@ export default function BehindSection() {
       variants={stagger(0.25)}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: "some", margin: "0px 0px -80px 0px" }}
-      className="flex flex-col lg:flex-row mx-4 md:mx-8 gap-6 lg:gap-10 border-b mt-12"
+      viewport={{ once: true, amount: 0.3, margin: "0px 0px -80px 0px" }}
+      className="flex flex-col lg:flex-row mx-4 md:mx-8 gap-6 lg:gap-10 border-b mt-12 pb-8"
     >
       <div className="behind-content max-lg:w-full">
         <div className="overflow-hidden lg:ml-8 mt-8 lg:mt-0">

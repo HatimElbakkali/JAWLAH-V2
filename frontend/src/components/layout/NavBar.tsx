@@ -187,7 +187,7 @@ export default function NavBar() {
               <motion.li
                 key={link.id}
                 variants={desktopItemVariants}
-                whileHover={{ y: -3 }}
+                whileHover={{ y: -1 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <NavLink

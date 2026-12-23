@@ -69,7 +69,6 @@ export interface TourPackage extends Omit<Tour, "icon"> {
   subtitle: string;
 }
 
-
 export type TourDetailKey =
   | "location"
   | "duration"

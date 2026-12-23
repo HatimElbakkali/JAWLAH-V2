@@ -1,6 +1,6 @@
 import { motion, type Variants } from "framer-motion";
 import Brand from "../../components/ui/LogoSecondary.tsx";
-import { features } from "../../data/Booking.ts";
+import { features } from "../../data/about.ts";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -39,13 +39,13 @@ const featureCard: Variants = {
 const inView = {
   initial: "hidden",
   whileInView: "show",
-  viewport: { once: true, amount: "some" as const, margin: "0px 0px -80px 0px" },
+  viewport: { once: true, amount: 0.3, margin: "0px 0px -80px 0px" },
 };
 
 export default function WhySection() {
   return (
     <section className="flex flex-col lg:flex-row mx-4 md:mx-8 gap-0 lg:gap-10 border-b">
-      <div className="max-lg:w-full lg:w-250">
+      <div className="max-lg:w-full lg:w-270">
         <motion.div {...inView} className="overflow-hidden lg:ml-8 mt-8 lg:mt-0">
           <motion.h1 variants={maskUp} className="section-title">
             Why <Brand />

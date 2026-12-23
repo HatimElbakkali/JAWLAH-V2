@@ -36,7 +36,7 @@ export default function Closing() {
       variants={container}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: "some", margin: "0px 0px -80px 0px" }}
+      viewport={{ once: true, amount: 0.3, margin: "0px 0px -80px 0px" }}
       className="flex flex-col lg:flex-row items-center mx-4 md:mx-8 mt-8 lg:mt-4 gap-8 lg:gap-0"
     >
       <motion.h1

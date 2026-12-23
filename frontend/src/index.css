@@ -16,6 +16,7 @@
 
   /* Brand Colors */
   --color-gold: #9e8a45;
+  --color-gold-hover: #c4aa5c;
   --color-brown: #231709;
   --color-bg: #b2ae8a;
 
@@ -56,49 +57,24 @@
   }
 
   .section-title {
-    @apply font-andalus  text-4xl lg:text-5xl mt-8;
+    @apply font-andalus text-4xl lg:text-5xl mt-8;
   }
 
   .dot-accent {
     @apply text-brown font-amiri-quran;
   }
+
+  .heading-footer{
+    @apply mb-3 text-base font-normal text-gold
+  }
+
+  .link-underline{
+    @apply bg-linear-to-r from-current to-current bg-no-repeat bg-bottom-right bg-size-[0%_1px] pb-px transition-[background-size,color] duration-300 ease-out hover:bg-bottom-left hover:bg-size-[100%_1px] focus-visible:bg-bottom-left focus-visible:bg-size-[100%_1px] motion-reduce:transition-none
+  }
 }
 
 @utility glass {
   @apply bg-linear-to-br from-white/25 to-white/5 border border-white/30 backdrop-blur-[10px] shadow-[0_0_4px_rgba(0,0,0,0.2)] bg-black/5;
-}
-
-@utility link-underline {
-  position: relative;
-}
-
-.link-underline {
-  position: absolute;
-}
-
-.link-underline::before {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  border-radius: 9999px;
-  background: black;
-  transform: scaleX(0);
-  transition: transform 200ms linear;
-}
-
-@media (hover: hover) {
-  .link-underline:hover::before {
-    transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .link-underline::before {
-    transition: none;
-  }
 }
 
 /* Animtion Hero Title in Home */
@@ -119,11 +95,5 @@
   }
   to {
     transform: translateX(-50%);
-  }
-}
-
-@media (hover: hover) {
-  .btn-book:hover::before {
-    transform: scaleX(1);
   }
 }

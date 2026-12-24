@@ -73,7 +73,7 @@
   }
 
   .label{
-    @apply font-DmSans text-base font-semibold text-black/60 md:text-lg
+    @apply font-DmSans text-base font-semibold text-black/60 md:text-xl
   }
 
   .input{

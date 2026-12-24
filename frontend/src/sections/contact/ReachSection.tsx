@@ -39,9 +39,9 @@ export default function ReachSection() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="reach" className="mx-6 lg:mx-24 mt-10 overflow-hidden lg:mt-20 border-b lg:pb-32 pb-12">
-        <div className="flex flex-col justify-around gap-10 lg:flex-row">
+        <div className="flex flex-col justify-around gap-10 2xl:gap-0 lg:flex-row">
           <motion.h2
-            className="font-andalus mb-10 text-4xl lg:text-6xl xl:w-140 2xl:text-7xl"
+            className="font-andalus mb-10 text-4xl lg:text-6xl xl:w-160 2xl:text-7xl"
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
@@ -87,7 +87,7 @@ export default function ReachSection() {
           </motion.div>
         </div>
 
-        <div className="mt-10 flex justify-end xl:mt-20">
+        <div className="mt-10 flex justify-end xl:mt-20 xl:ml-18 2xl:ml-0">
           <motion.div
             className="w-full xl:w-[56.5%] 2xl:w-[58%]"
             initial="hidden"

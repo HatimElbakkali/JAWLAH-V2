@@ -73,7 +73,7 @@ export default function Footer() {
                       <motion.a
                         href={href}
                         aria-label={name}
-                        whileHover={{ y: -1 }}
+                        whileHover={{  y: -6, rotate: -6, scale: 1.08 }}
                         whileTap={{ scale: 0.94 }}
                         transition={{
                           type: "spring",

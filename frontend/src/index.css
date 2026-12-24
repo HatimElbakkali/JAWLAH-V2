@@ -77,11 +77,11 @@
   }
 
   .input{
-    @apply   "font-DmSans font-semibold w-full border-b border-black/30 bg-transparent py-3 pr-12 text-xl text-black outline-none transition placeholder:text-black/30 focus:border-brown md:text-3xl"
+    @apply font-DmSans font-semibold w-full border-b border-black/30 bg-transparent py-3 pr-12 text-xl text-black outline-none transition placeholder:text-black/30 focus:border-brown md:text-3xl
   }
 
   .icon{
-    @apply "pointer-events-none absolute top-1/2 right-1 size-6 -translate-y-1/2 text-black md:size-7"
+    @apply pointer-events-none absolute top-1/2 right-1 size-6 -translate-y-1/2 text-black md:size-7
   }
 }
 

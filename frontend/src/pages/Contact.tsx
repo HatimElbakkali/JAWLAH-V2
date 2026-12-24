@@ -5,8 +5,10 @@ import Footer from "../components/layout/Footer";
 
 export default function Contact() {
   return (
-    <main className="h-svh">
+    <main className="h-full bg-bg">
+      <div className="lg:h-svh">
       <Hero />
+      </div>
       <ReachSection />
       <MessageUS />
       <Footer />

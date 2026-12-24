@@ -1,4 +1,4 @@
-import { NavLinks } from "../../data/navLinks";
+import { NavLinks } from "../../data/navbar";
 import LogoJawlah from "../../assets/logos/JawlahV2.webp";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";

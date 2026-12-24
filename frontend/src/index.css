@@ -37,10 +37,6 @@
     background-color: var(--color-gold);
     color: black;
   }
-
-  body{
-    background-color: var(--color-bg);
-  }
 }
 
 @layer components {
@@ -74,6 +70,18 @@
 
   .link-underline{
     @apply bg-linear-to-r from-current to-current bg-no-repeat bg-bottom-right bg-size-[0%_1px] pb-px transition-[background-size,color] duration-300 ease-out hover:bg-bottom-left hover:bg-size-[100%_1px] focus-visible:bg-bottom-left focus-visible:bg-size-[100%_1px] motion-reduce:transition-none
+  }
+
+  .label{
+    @apply font-DmSans text-base font-semibold text-black/60 md:text-lg
+  }
+
+  .input{
+    @apply   "font-DmSans font-semibold w-full border-b border-black/30 bg-transparent py-3 pr-12 text-xl text-black outline-none transition placeholder:text-black/30 focus:border-brown md:text-3xl"
+  }
+
+  .icon{
+    @apply "pointer-events-none absolute top-1/2 right-1 size-6 -translate-y-1/2 text-black md:size-7"
   }
 }
 

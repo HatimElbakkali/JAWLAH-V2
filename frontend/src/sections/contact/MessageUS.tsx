@@ -1,12 +1,5 @@
 import { socials } from "../../data/footer";
 import { Icon } from "@iconify/react";
-const labelClass = "font-DmSans text-base font-semibold text-black/60 md:text-lg";
-
-const inputClass =
-  "font-DmSans font-semibold w-full border-b border-black/30 bg-transparent py-3 pr-12 text-xl text-black outline-none transition placeholder:text-black/30 focus:border-brown md:text-3xl";
-
-const iconClass =
-  "pointer-events-none absolute top-1/2 right-1 size-6 -translate-y-1/2 text-black md:size-7";
 
 export default function MessageUS() {
   return (
@@ -49,7 +42,7 @@ export default function MessageUS() {
             className="flex w-full max-w-xl flex-col gap-8 md:gap-10"
           >
             <div className="flex flex-col gap-1">
-              <label htmlFor="name" className={labelClass}>
+              <label htmlFor="name" className="label">
                 Name*
               </label>
               <div className="relative">
@@ -59,18 +52,18 @@ export default function MessageUS() {
                   name="name"
                   placeholder="Name"
                   autoComplete="name"
-                  className={inputClass}
+                  className="input"
                 />
                 <Icon
                   icon="ph:user-light"
                   aria-hidden="true"
-                  className={iconClass}
+                  className="icon"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="email" className={labelClass}>
+              <label htmlFor="email" className="label">
                 Email*
               </label>
               <div className="relative">
@@ -80,18 +73,18 @@ export default function MessageUS() {
                   name="email"
                   placeholder="Email address"
                   autoComplete="email"
-                  className={inputClass}
+                  className="input"
                 />
                 <Icon
                   icon="ph:envelope-simple-light"
                   aria-hidden="true"
-                  className={iconClass}
+                  className="icon"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="phone" className={labelClass}>
+              <label htmlFor="phone" className="label">
                 Phone number*
               </label>
               <div className="relative">
@@ -101,18 +94,18 @@ export default function MessageUS() {
                   name="phone"
                   placeholder="Phone number"
                   autoComplete="tel"
-                  className={inputClass}
+                  className="input"
                 />
                 <Icon
                   icon="ph:phone-light"
                   aria-hidden="true"
-                  className={iconClass}
+                  className="icon"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="subject" className={labelClass}>
+              <label htmlFor="subject" className="label">
                 Subject
               </label>
               <div className="relative">
@@ -121,18 +114,18 @@ export default function MessageUS() {
                   id="subject"
                   name="subject"
                   placeholder="Subject"
-                  className={inputClass}
+                  className="input"
                 />
                 <Icon
                   icon="ph:text-align-left-light"
                   aria-hidden="true"
-                  className={iconClass}
+                  className="icon"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="message" className={labelClass}>
+              <label htmlFor="message" className="label">
                 Message
               </label>
               <textarea
@@ -140,7 +133,7 @@ export default function MessageUS() {
                 name="message"
                 rows={6}
                 placeholder="Type here.."
-                className={`${inputClass} resize-y pr-0`}
+                className="input resize-y pr-0"
               />
             </div>
 
@@ -149,7 +142,7 @@ export default function MessageUS() {
                 type="submit"
                 name="submit"
                 id="submitBtn"
-                className="font-DmSans  rounded-full bg-brown px-8 py-4 text-base font-semibold text-gold transition hover:opacity-90 sm:w-auto md:text-xl mb-20"
+                className="font-DmSans rounded-full bg-brown px-8 py-4 text-base font-semibold text-gold transition hover:opacity-90 sm:w-auto md:text-xl mb-20"
               >
                 Send message
               </button>

@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Icon } from "@iconify/react";
 import { MotionConfig, motion, useScroll, useTransform, type Variants } from "framer-motion";
 import { Link } from "react-router-dom";
-import { NavLinks } from "../../data/navLinks";
+import { NavLinks } from "../../data/navbar";
 import {socials, contacts} from "../../data/footer"
 import logo from "../../assets/logos/Jawlah.webp";
 import dunes from "../../assets/images/dunes.webp";

@@ -2,21 +2,41 @@
 
 @font-face {
   font-family: "Andalus";
-  src: url("./assets/fonts/Andalus.woff2") format("truetype");
+  src: url("./assets/fonts/Andalus.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
-@theme static {
+@theme {
   /* Typography */
   --font-amiri-quran: "Amiri Quran", serif;
   --font-eb-garamond: "EB Garamond", serif;
-  --font-inter: "Inter", sans-serif;
+  --font-DmSans: "DM Sans", sans-serif;
   --font-andalus: "Andalus", serif;
 
   /* Brand Colors */
   --color-gold: #9e8a45;
+  --color-gold-hover: #c4aa5c;
   --color-brown: #231709;
+  --color-bg: #b2ae8a;
+
+  /* Animation */
+  --animate-ticker-move: ticker-move 30s linear infinite;
+}
+
+@layer base {
+  html {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    color: black;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  ::selection {
+    background-color: var(--color-gold);
+    color: black;
+  }
 }
 
 @layer components {
@@ -25,15 +45,51 @@
   }
 
   .hero-title {
-    @apply font-eb-garamond font-semibold text-nowrap leading-none translate-y-[35%] text-7xl lg:text-[196px] text-transparent mix-blend-color-burn bg-[linear-gradient(110deg,#9e8a45_0%,#9e8a45_40%,#ffdd8b_50%,#9e8a45_60%,#9e8a45_100%)] bg-size-[250%_100%] bg-clip-text animate-[shine_13s_linear_infinite];
+    @apply font-eb-garamond font-semibold text-nowrap leading-none translate-y-[35%] text-7xl lg:text-[196px] 2xl:text-[260px] text-transparent mix-blend-color-burn bg-[linear-gradient(110deg,#9e8a45_0%,#9e8a45_40%,#ffdd8b_50%,#9e8a45_60%,#9e8a45_100%)] bg-size-[250%_100%] bg-clip-text animate-[shine_13s_linear_infinite];
   }
 
-  .glass {
-    @apply bg-linear-to-br from-white/25 to-white/5 border border-white/30 backdrop-blur-[10px] shadow-[0_0_4px_rgba(0,0,0,0.2)]
+  .hero-activity-tag {
+    @apply text-[10px] md:text-[13px] 2xl:text-[16px] font-DmSans font-light;
+  }
+
+  .dot-separator {
+    @apply text-[14px] leading-4 lg:leading-5 font-DmSans font-extrabold text-black mx-1.5;
+  }
+
+  .section-title {
+    @apply font-andalus text-4xl lg:text-5xl mt-8;
+  }
+
+  .dot-accent {
+    @apply text-brown font-amiri-quran;
+  }
+
+  .heading-footer{
+    @apply mb-3 text-base font-normal text-gold
+  }
+
+  .link-underline{
+    @apply bg-linear-to-r from-current to-current bg-no-repeat bg-bottom-right bg-size-[0%_1px] pb-px transition-[background-size,color] duration-300 ease-out hover:bg-bottom-left hover:bg-size-[100%_1px] focus-visible:bg-bottom-left focus-visible:bg-size-[100%_1px] motion-reduce:transition-none
+  }
+
+  .label{
+    @apply font-DmSans text-base font-semibold text-black/60 md:text-xl
+  }
+
+  .input{
+    @apply font-DmSans font-semibold w-full border-b border-black/30 bg-transparent py-3 pr-12 text-xl text-black outline-none transition placeholder:text-black/30 focus:border-brown md:text-3xl
+  }
+
+  .icon{
+    @apply pointer-events-none absolute top-1/2 right-1 size-6 -translate-y-1/2 text-black md:size-7
   }
 }
 
-/* Animtion Hero Title */
+@utility glass {
+  @apply bg-linear-to-br from-white/25 to-white/5 border border-white/30 backdrop-blur-[10px] shadow-[0_0_4px_rgba(0,0,0,0.2)] bg-black/5;
+}
+
+/* Animtion Hero Title in Home */
 @keyframes shine {
   0% {
     background-position: -180% 0;
@@ -41,5 +97,15 @@
 
   100% {
     background-position: 180% 0;
+  }
+}
+
+/* Animtion ticker in Tour */
+@keyframes ticker-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }

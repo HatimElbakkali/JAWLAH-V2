@@ -1,14 +1,19 @@
-import { NavLinks } from "../data/navLinks.ts";
-import LogoJawlah from "../assets/logos/JawlahV2.webp";
-import { useState } from "react";
+import { NavLinks } from "../../data/navbar";
+import LogoJawlah from "../../assets/logos/JawlahV2.webp";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { NavLink, Link } from "react-router-dom";
+import { useScrollDirection } from "../../hooks/useScrollDirection";
 
 const headerVariants: Variants = {
   hidden: { y: -80 },
   visible: {
     y: 0,
     transition: { duration: 0.7, ease: "easeOut", when: "beforeChildren" },
+  },
+  away: {
+    y: "-120%",
+    transition: { duration: 0.4, ease: "easeInOut" },
   },
 };
 
@@ -46,14 +51,19 @@ const mobileItemVariants: Variants = {
 };
 
 export default function NavBar() {
+  const isHidden = useScrollDirection();
   const [openNavToggle, setOpenNavToggle] = useState<boolean>(false);
+
+  useEffect(() => {
+  if (isHidden) setOpenNavToggle(false);
+}, [isHidden]);
 
   return (
     <motion.header
       variants={headerVariants}
       initial="hidden"
-      animate="visible"
-      className="absolute top-0 left-0 z-10 inset-x-0 grid lg:grid-cols-3 lg:mx-8 mx-4 mt-8 lg:mt-0 grid-cols-2 h-19 items-start"
+      animate={isHidden ? "away" : "visible"}
+      className="fixed mt-8 lg:mt-0 inset-x-0 top-0 z-10 mx-4 grid h-19 grid-cols-2 items-start lg:mx-8 lg:grid-cols-3"
     >
       <motion.div
         initial={{ scale: 0, rotate: -90 }}
@@ -187,7 +197,7 @@ export default function NavBar() {
               <motion.li
                 key={link.id}
                 variants={desktopItemVariants}
-                whileHover={{ y: -3 }}
+                whileHover={{ y: -1 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <NavLink

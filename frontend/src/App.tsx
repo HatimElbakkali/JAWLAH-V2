@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import Layout from "./components/MainLayout.tsx";
+import Layout from "./components/layout/MainLayout.tsx";
 import Home from "./pages/Home.tsx";
 import Tour from "./pages/Tour.tsx";
 import Booking from "./pages/Booking.tsx";

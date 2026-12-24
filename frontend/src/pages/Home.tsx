@@ -1,23 +1,11 @@
 import { useState, useRef, useEffect } from "react";
-import { motion, type Variants, MotionConfig } from "framer-motion";
-import { Link } from "react-router-dom";
-import groupPeopleCamelsDesert from "../assets/images/group-people-camels-desert.webp";
+import { motion, MotionConfig } from "framer-motion";
+import hero640 from "../assets/images/group-people-camels-desert-640.webp";
+import hero1080 from "../assets/images/group-people-camels-desert-1080.webp";
+import hero1600 from "../assets/images/group-people-camels-desert-1600.webp";
 import Mountain from "../assets/images/Mountain.webp";
-import { socialLinks } from "../data/socialLinks";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const socialsContainer: Variants = {
-  hidden: {},
-  show: { transition: { delayChildren: 1.4, staggerChildren: 0.1 } },
-};
-
-const socialItem: Variants = {
-  hidden: { opacity: 0, x: -20, scale: 0.8 },
-  show: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.5, ease } },
-};
-
-const MotionLink = motion.create(Link);
 
 export default function Home() {
   const [heroLoaded, setHeroLoaded] = useState<boolean>(false);
@@ -42,15 +30,19 @@ export default function Home() {
       <main className="relative h-svh overflow-hidden bg-linear-to-b from-[#5b86c4] to-[#d9b98a]">
         <motion.div
           className="absolute inset-0 origin-bottom"
-          initial={{ scale: 1.12, opacity: 0 }}
-          animate={ready ? { scale: 1, opacity: 1 } : {}}
-          transition={{ duration: 2, ease }}
+          initial={{ scale: 1.12 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2, ease: "easeOut" }}
         >
           <img
             ref={heroRef}
             className="h-full w-full object-cover"
-            src={groupPeopleCamelsDesert}
-            alt=""
+            src={hero1080}
+            srcSet={`${hero640} 640w, ${hero1080} 1080w, ${hero1600} 1600w`}
+            sizes="100vw"
+            width={2500}
+            height={1667}
+            alt="Caravane de chameaux dans le désert"
             fetchPriority="high"
             decoding="async"
             onLoad={() => setHeroLoaded(true)}
@@ -60,10 +52,14 @@ export default function Home() {
           <div className="absolute inset-x-0 bottom-[55svh] flex justify-center px-4 lg:bottom-[50svh] lg:px-8">
             <motion.h1
               className="hero-title"
-              initial={{ y: "160%", backgroundPosition: "100% 0%", opacity:0 }}
+              initial={{ y: "160%", backgroundPosition: "100% 0%", opacity: 0 }}
               animate={
                 ready
-                  ? { y: "0%", backgroundPosition: ["100% 0%", "0% 0%"], opacity: 1 }
+                  ? {
+                      y: "0%",
+                      backgroundPosition: ["100% 0%", "0% 0%"],
+                      opacity: 1,
+                    }
                   : {}
               }
               transition={{
@@ -97,57 +93,7 @@ export default function Home() {
             transition={{ duration: 1.25, ease }}
           />
         </motion.div>
-
-        <div className="absolute bottom-0 left-0 mb-16 flex w-full justify-center">
-          <MotionLink
-            to="/tour"
-            className="glass font-inter font-normal rounded-[clamp(12px,1vw,16px)] px-3 py-1.75 text-[17px] text-white"
-            initial={{ opacity: 0, y: 30 }}
-            animate={
-              ready
-                ? {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.8, delay: 1.2, ease },
-                  }
-                : {}
-            }
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.97, y: 0 }}
-          >
-            Discover{" "}
-            <span className="font-eb-garamond font-normal">JAWLAH.</span>
-          </MotionLink>
-        </div>
       </main>
-
-      <motion.aside
-        className="absolute bottom-2 z-10 ml-8 hidden gap-1.25 lg:flex"
-        variants={socialsContainer}
-        initial="hidden"
-        animate={ready ? "show" : "hidden"}
-      >
-        {socialLinks.map((social) => (
-          <motion.a
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass flex size-[clamp(38px,2.8vw,58px)] items-center justify-center rounded-lg"
-            whileHover={{ scale: 1.1, y: -3 }}
-            whileTap={{ scale: 0.9 }}
-            key={social.id}
-            href={social.path}
-            aria-label={social.alt}
-            variants={socialItem}
-          >
-            <img
-              className={social.cls}
-              src={social.src}
-              alt={social.alt}
-              loading="lazy"
-            />
-          </motion.a>
-        ))}
-      </motion.aside>
     </MotionConfig>
   );
 }

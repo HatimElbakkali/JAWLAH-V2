@@ -45,7 +45,7 @@ export default function MessageUS() {
 
           <div>
             <motion.div {...inView} variants={group}>
-              <motion.p variants={item} className="font-DmSans text-xl 2xl:text-2xl">
+              <motion.p variants={item} className="font-DmSans text-lg 2xl:text-2xl">
                 Fill in the information required in the form and we will get back to
                 you. Or contact JAWLAH. via our social media channels.
               </motion.p>
@@ -69,7 +69,7 @@ export default function MessageUS() {
                 ))}
               </motion.ul>
 
-              <motion.p variants={item} className="font-DmSans text-xl 2xl:text-2xl my-8">
+              <motion.p variants={item} className="font-DmSans text-lg 2xl:text-2xl my-8">
                 Your information will be kept private and confidential and will be
                 used by JAWLAH only. Fields marked * must be completed before
                 submitting. All details provided by you will be held by JAWLAH and

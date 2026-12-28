@@ -53,3 +53,4 @@ export const fields:Fields[] = [
   { name: "phone", type: "tel", label: "Phone number*", placeholder: "Phone number", autoComplete: "tel", icon: "ph:phone-light" },
   { name: "subject", type: "text", label: "Subject", placeholder: "Subject", icon: "ph:text-align-left-light" },
 ];
+

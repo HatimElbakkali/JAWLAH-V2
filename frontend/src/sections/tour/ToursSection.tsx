@@ -126,7 +126,7 @@ export default function ToursSection() {
                 className="w-fit mx-auto md:mx-0"
               >
                 <Link
-                  to={`/booking/${tour.slug}`}
+                  to={`/booking`}
                   className="flex justify-center items-center font-andalus mt-2 gap-1 rounded-lg bg-brown px-2.5 py-1.25 text-md text-gold"
                 >
                   Book Now <img className="size-6" src={ArrowRight} alt="" />

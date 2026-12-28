@@ -20,8 +20,17 @@
   --color-brown: #231709;
   --color-bg: #b2ae8a;
 
+  /* Semantics Color */
+  --color-success: #4CAF50;
+  --color-error: #E5484D;
+  --color-Warning: #F5A524;
+
   /* Animation */
   --animate-ticker-move: ticker-move 30s linear infinite;
+  --animate-step-pop: step-pop 0.35s ease;
+  --animate-connector-gradient: connector-gradient 4s linear infinite;
+  --animate-connector-shine: connector-shine 2s linear infinite;
+  --animate-row: row-in 0.35s ease-out both;
 }
 
 @layer base {
@@ -30,6 +39,11 @@
     scroll-behavior: smooth;
     color: black;
   }
+
+  body {
+    background-color: var(--color-bg);
+  }
+
   html::-webkit-scrollbar {
     display: none;
   }
@@ -64,24 +78,28 @@
     @apply text-brown font-amiri-quran;
   }
 
-  .heading-footer{
-    @apply mb-3 text-base font-normal text-gold
+  .heading-footer {
+    @apply mb-3 text-base font-normal text-gold;
   }
 
-  .link-underline{
-    @apply bg-linear-to-r from-current to-current bg-no-repeat bg-bottom-right bg-size-[0%_1px] pb-px transition-[background-size,color] duration-300 ease-out hover:bg-bottom-left hover:bg-size-[100%_1px] focus-visible:bg-bottom-left focus-visible:bg-size-[100%_1px] motion-reduce:transition-none
+  .link-underline {
+    @apply bg-linear-to-r from-current to-current bg-no-repeat bg-bottom-right bg-size-[0%_1px] pb-px transition-[background-size,color] duration-300 ease-out hover:bg-bottom-left hover:bg-size-[100%_1px] focus-visible:bg-bottom-left focus-visible:bg-size-[100%_1px] motion-reduce:transition-none;
   }
 
-  .label{
-    @apply font-DmSans text-base font-semibold text-black/60 md:text-xl
+  .label {
+    @apply font-DmSans text-base font-semibold text-black/60 md:text-xl;
   }
 
-  .input{
-    @apply font-DmSans font-semibold w-full border-b border-black/30 bg-transparent py-3 pr-12 text-xl text-black outline-none transition placeholder:text-black/30 focus:border-brown md:text-3xl
+  .input {
+    @apply font-DmSans font-semibold w-full border-b border-black/30 bg-transparent py-3 pr-12 text-xl text-black outline-none transition placeholder:text-black/30 focus:border-brown md:text-3xl;
   }
 
-  .icon{
-    @apply pointer-events-none absolute top-1/2 right-1 size-6 -translate-y-1/2 text-black md:size-7
+  .icon {
+    @apply pointer-events-none absolute top-1/2 right-1 size-6 -translate-y-1/2 text-black md:size-7;
+  }
+
+  .ParticipantCounter {
+    @apply glass size-10 cursor-pointer rounded-md font-bold disabled:cursor-default disabled:opacity-40;
   }
 }
 
@@ -107,5 +125,30 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes step-pop {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes connector-gradient {
+  to {
+    background-position: 250% 0;
+  }
+}
+
+@keyframes connector-shine {
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }

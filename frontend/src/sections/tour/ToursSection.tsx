@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion, MotionConfig, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { tours, tourDetails } from "../../data/tour";
 import ArrowRight from "../../assets/icons/arrow-right.png";
 
@@ -30,9 +30,25 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
 };
 
+const heading: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+};
+
 export default function ToursSection() {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
+      <motion.div
+        className="py-10 text-center md:py-22"
+        variants={heading}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.6 }}
+      >
+        <h2 id="slide" className="font-andalus text-3xl md:text-[44px]">
+          Desert Adventure Activities
+        </h2>
+      </motion.div>
       <div className="mx-4 lg:mx-auto flex max-w-5xl flex-col gap-12 lg:gap-16">
         {tours.map((tour) => (
           <motion.article
@@ -120,6 +136,6 @@ export default function ToursSection() {
           </motion.article>
         ))}
       </div>
-    </MotionConfig>
+    </>
   );
 }

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion, MotionConfig, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { desertAdventurePackage as pack, tourDetails } from "../../data/tour";
 import ArrowRight from "../../assets/icons/arrow-right.png";
 
@@ -35,9 +35,28 @@ const details: Variants = {
   show: { transition: { staggerChildren: 0.08 } },
 };
 
+const heading: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+};
+
 export default function PackSection() {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
+      <motion.div
+        className="pt-10 text-center md:pt-22"
+        variants={heading}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.6 }}
+      >
+        <motion.h2
+          className="font-andalus text-3xl md:text-[44px]"
+          variants={fadeUp}
+        >
+          Desert Adventure Pack
+        </motion.h2>
+      </motion.div>
       <motion.div
         className="mx-auto max-w-5xl"
         variants={container}
@@ -121,6 +140,6 @@ export default function PackSection() {
           </motion.div>
         </article>
       </motion.div>
-    </MotionConfig>
+    </>
   );
 }

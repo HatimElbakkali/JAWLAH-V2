@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Icon } from "@iconify/react";
 import { MotionConfig, motion, useScroll, useTransform, type Variants } from "framer-motion";
 import { Link } from "react-router-dom";
-import { NavLinks } from "../../data/navbar";
+import { NavLinksMB } from "../../data/navbar";
 import {socials, contacts} from "../../data/footer"
 import logo from "../../assets/logos/Jawlah.webp";
 import dunes from "../../assets/images/dunes.webp";
@@ -94,7 +94,7 @@ export default function Footer() {
                   NAVIGATION
                 </motion.h2>
                 <ul className="space-y-1.5 text-sm lg:text-base">
-                  {NavLinks.map(({label,path}) => (
+                  {NavLinksMB.map(({label,path}) => (
                     <motion.li variants={item} key={label}>
                       <MotionLink
                         whileHover={{ x: 1 }}

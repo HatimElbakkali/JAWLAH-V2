@@ -61,7 +61,7 @@ export default function TimeStep({
         variants={page}
         initial="hidden"
         animate="show"
-        className="mx-auto w-full max-w-7xl px-6 py-8 font-DmSans"
+        className="mx-auto w-full max-w-7xl px-6 lg:px-16 py-8 font-DmSans"
       >
         <motion.h1 variants={left} className="font-andalus text-3xl">
           Select available time
@@ -85,7 +85,7 @@ export default function TimeStep({
           </p>
         </motion.div>
 
-        <motion.div variants={up} className="glass mt-4 rounded-2xl p-6">
+        <motion.div variants={up} className="glass mt-4 rounded-2xl p-4">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {slots.map((slot, i) => {
               const value = format(slot, "HH:mm");
@@ -123,9 +123,10 @@ export default function TimeStep({
             })}
           </div>
 
-          <div className="mt-5 flex gap-5 border-t border-white/30 pt-4 text-xs">
+          <div className="mt-5 flex gap-8 border-t border-white/30 pt-4 text-[11px] lg:text-xs">
             <span className="text-green-800">● Available</span>
-            <span className="text-yellow-600">● Limited</span>
+            <span className="text-yellow-700">● Limited</span>
+            <span className="text-red-800">● Fully booked</span>
             <span className="text-black/40">● Not available</span>
           </div>
         </motion.div>

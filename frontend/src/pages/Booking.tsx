@@ -1,15 +1,13 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import StepsIndicator from "../sections/booking/StepsIndicator";
 import DateStep from "../sections/booking/DateStep";
 import DurationStep from "../sections/booking/DurationStep";
-import { useState } from "react";
 import TimeStep from "../sections/booking/TimeStep";
 import ParticipantsStep from "../sections/booking/ParticipantsStep";
 import ReviewStep from "../sections/booking/ReviewStep";
 import type{Participants, Guest} from "../data/booking"
-import ConfirmModal, {
-  type Confirmation,
-} from "../sections/booking/ConfirmModal";
-import { useNavigate } from "react-router-dom";
+import ConfirmModal, {type Confirmation,} from "../sections/booking/ConfirmModal";
 import BookingFooter from "../sections/booking/BookingFooter"
 
 export default function Booking() {

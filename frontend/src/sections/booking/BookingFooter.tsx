@@ -29,10 +29,10 @@ export default function BookingFooter() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="mx-auto grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-4"
+          className="mx-auto grid max-w-6xl grid-cols-2 gap-4 lg:grid-cols-4"
         >
           {items.map(([name, title, description]) => (
-            <motion.div key={title} variants={item} className="flex items-center gap-3">
+            <motion.div key={title} variants={item} className="flex justify-center items-center gap-3">
               <motion.span variants={icon} className="flex shrink-0 text-gold">
                 <Icon icon={name} width={22} />
               </motion.span>

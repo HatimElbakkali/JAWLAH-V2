@@ -65,7 +65,7 @@ export default function ReviewStep({ date, duration, time, participants, guest, 
           e.preventDefault();
           onConfirm(total);
         }}
-        className="mx-auto w-full max-w-7xl px-6 py-8 font-DmSans"
+        className="mx-auto w-full max-w-7xl px-6 lg:px-16 py-8 font-DmSans"
       >
         <motion.h1 variants={left} className="font-andalus text-3xl">Review your booking</motion.h1>
         <motion.p variants={left} className="mt-2 text-sm">Please check your details before confirming</motion.p>

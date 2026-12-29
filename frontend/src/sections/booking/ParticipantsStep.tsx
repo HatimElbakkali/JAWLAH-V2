@@ -32,7 +32,7 @@ export default function ParticipantsStep({ value, onChange, onBack, onNext }: Pr
         variants={page}
         initial="hidden"
         animate="show"
-        className="mx-auto w-full max-w-7xl px-6 py-8 font-DmSans"
+        className="mx-auto w-full max-w-7xl px-6 lg:px-16 py-8 font-DmSans"
       >
         <motion.h1 variants={left} className="font-andalus text-2xl lg:text-3xl">
           Select number of participants

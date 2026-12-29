@@ -1,9 +1,10 @@
-import { NavLinks } from "../../data/navbar";
-import LogoJawlah from "../../assets/logos/JawlahV2.webp";
 import { useState, useEffect } from "react";
-import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { NavLink, Link } from "react-router-dom";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { NavLinksPC, NavLinksMB } from "../../data/navbar";
+import LogoJawlah from "../../assets/logos/JawlahV2.webp";
 import { useScrollDirection } from "../../hooks/useScrollDirection";
+import TrackBookingButton from "../../components/ui/TrackBookingButton";
 
 const headerVariants: Variants = {
   hidden: { y: -80 },
@@ -55,8 +56,8 @@ export default function NavBar() {
   const [openNavToggle, setOpenNavToggle] = useState<boolean>(false);
 
   useEffect(() => {
-  if (isHidden) setOpenNavToggle(false);
-}, [isHidden]);
+    if (isHidden) setOpenNavToggle(false);
+  }, [isHidden]);
 
   return (
     <motion.header
@@ -82,7 +83,6 @@ export default function NavBar() {
           />
         </Link>
       </motion.div>
-
       <nav aria-label="Main navigation">
         <motion.button
           aria-label="Toggle navigation menu"
@@ -140,7 +140,7 @@ export default function NavBar() {
                 exit="exit"
                 className="glass fixed top-0 right-0 z-999 flex h-dvh w-57.5 flex-col items-start rounded-none border-none px-6 pt-32 pb-20 shadow-[0_0_8px_rgba(0,0,0,0.493)]"
               >
-                {NavLinks.map((link) => (
+                {NavLinksMB.map((link) => (
                   <motion.div key={link.id} variants={mobileItemVariants}>
                     <NavLink
                       to={link.path}
@@ -156,10 +156,14 @@ export default function NavBar() {
                     </NavLink>
                   </motion.div>
                 ))}
+                <TrackBookingButton
+                  variants={mobileItemVariants}
+                  className="mt-4"
+                />
 
                 <motion.div
                   variants={mobileItemVariants}
-                  className="mt-13 flex flex-col gap-2"
+                  className="mt-8 flex flex-col gap-2"
                 >
                   <a
                     href="mailto:jawlah.contact@gmail.com"
@@ -193,7 +197,7 @@ export default function NavBar() {
             animate="visible"
             className="hidden lg:flex h-full items-center gap-6"
           >
-            {NavLinks.map((link) => (
+            {NavLinksPC.map((link) => (
               <motion.li
                 key={link.id}
                 variants={desktopItemVariants}
@@ -216,8 +220,14 @@ export default function NavBar() {
           </motion.ul>
         </div>
       </nav>
-
-      <div />
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={desktopListVariants}
+        className="hidden ml-auto lg:flex items-center justify-center lg:h-19 lg:w-fit"
+      >
+        <TrackBookingButton variants={desktopItemVariants} />
+      </motion.div>
     </motion.header>
   );
 }

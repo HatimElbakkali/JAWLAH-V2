@@ -35,7 +35,7 @@ export default function DurationStep({ duration, onChange, onBack, onNext }: Pro
         variants={page}
         initial="hidden"
         animate="show"
-        className="mx-auto w-full max-w-7xl px-6 py-8 font-DmSans"
+        className="mx-auto w-full max-w-7xl px-6 lg:px-16 py-8 font-DmSans"
       >
         <motion.h1 variants={left} className="font-andalus text-3xl">Select duration</motion.h1>
         <motion.p variants={left} className="mt-2 text-sm">

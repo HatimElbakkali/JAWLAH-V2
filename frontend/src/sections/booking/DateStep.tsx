@@ -37,7 +37,7 @@ export default function DateStep({ date, onChange, onBack, onNext }: Props) {
         variants={page}
         initial="hidden"
         animate="show"
-        className="mx-auto w-full max-w-7xl px-6 py-8"
+        className="mx-auto w-full max-w-7xl px-6 lg:px-16 py-8"
       >
         <motion.h1 variants={left} className="font-andalus text-3xl">
           Select your date
